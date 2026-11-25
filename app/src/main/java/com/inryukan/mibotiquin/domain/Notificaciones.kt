@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import com.inryukan.mibotiquin.MainActivity
 
 object Notificaciones {
@@ -73,12 +74,6 @@ object Notificaciones {
             .setContentIntent(pendingIntent)
             .build()
 
-        NotificationManagerCompatFacade.notify(context, requestCode, notification)
-    }
-
-    private object NotificationManagerCompatFacade {
-        fun notify(context: Context, id: Int, notification: android.app.Notification) {
-            androidx.core.app.NotificationManagerCompat.from(context).notify(id, notification)
-        }
+        NotificationManagerCompat.from(context).notify(requestCode, notification)
     }
 }
