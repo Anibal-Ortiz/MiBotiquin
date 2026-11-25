@@ -1,7 +1,6 @@
 package com.inryukan.mibotiquin.data.backup
 
 import com.inryukan.mibotiquin.data.local.entity.CodigoMedicamentoEntity
-import com.inryukan.mibotiquin.data.local.entity.EstadoReembolso
 import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
 import com.inryukan.mibotiquin.data.local.entity.RetiroBoletaEntity
 import org.json.JSONArray
@@ -23,14 +22,9 @@ data class BackupPayload(
                 JSONObject()
                     .put("id", m.id)
                     .put("nombreComercial", m.nombreComercial)
-                    .put("principioActivo", m.principioActivo)
                     .put("dosisPresentacion", m.dosisPresentacion)
-                    .put("esBioequivalente", m.esBioequivalente)
-                    .put("requiereRecetaFisica", m.requiereRecetaFisica)
                     .put("cicloDias", m.cicloDias)
                     .put("diaCorteSeguro", m.diaCorteSeguro)
-                    .put("porcentajeCobertura", m.porcentajeCobertura)
-                    .put("topeMensualClp", m.topeMensualClp)
                     .put("activo", m.activo)
             )
         }
@@ -45,12 +39,9 @@ data class BackupPayload(
                     .put("fechaRetiroMillis", r.fechaRetiroMillis)
                     .put("proximoRetiroMillis", r.proximoRetiroMillis)
                     .put("farmaciaNombre", r.farmaciaNombre)
-                    .put("precioNormalClp", r.precioNormalClp)
-                    .put("copagoPagadoClp", r.copagoPagadoClp)
                     .put("codigoBarrasValor", r.codigoBarrasValor)
                     .put("codigoBarrasFormato", r.codigoBarrasFormato)
                     .put("rutaImagenBoleta", r.rutaImagenBoleta)
-                    .put("estadoReembolso", r.estadoReembolso.name)
             )
         }
         root.put("retiros", retirosJson)
@@ -77,14 +68,9 @@ data class BackupPayload(
                 MedicamentoEntity(
                     id = o.getLong("id"),
                     nombreComercial = o.getString("nombreComercial"),
-                    principioActivo = o.getString("principioActivo"),
                     dosisPresentacion = o.getString("dosisPresentacion"),
-                    esBioequivalente = o.getBoolean("esBioequivalente"),
-                    requiereRecetaFisica = o.getBoolean("requiereRecetaFisica"),
                     cicloDias = o.getInt("cicloDias"),
                     diaCorteSeguro = o.optIntegerOrNull("diaCorteSeguro"),
-                    porcentajeCobertura = o.optIntegerOrNull("porcentajeCobertura"),
-                    topeMensualClp = o.optIntegerOrNull("topeMensualClp"),
                     activo = o.getBoolean("activo")
                 )
             }
@@ -97,14 +83,9 @@ data class BackupPayload(
                     fechaRetiroMillis = o.getLong("fechaRetiroMillis"),
                     proximoRetiroMillis = o.getLong("proximoRetiroMillis"),
                     farmaciaNombre = o.optStringOrNull("farmaciaNombre"),
-                    precioNormalClp = o.optIntegerOrNull("precioNormalClp"),
-                    copagoPagadoClp = o.optIntegerOrNull("copagoPagadoClp"),
                     codigoBarrasValor = o.optStringOrNull("codigoBarrasValor"),
                     codigoBarrasFormato = o.optIntegerOrNull("codigoBarrasFormato"),
-                    rutaImagenBoleta = o.optStringOrNull("rutaImagenBoleta"),
-                    estadoReembolso = runCatching {
-                        EstadoReembolso.valueOf(o.optString("estadoReembolso", "NO_APLICA"))
-                    }.getOrDefault(EstadoReembolso.NO_APLICA)
+                    rutaImagenBoleta = o.optStringOrNull("rutaImagenBoleta")
                 )
             }
             val codigosArray = root.optJSONArray("codigos") ?: JSONArray()

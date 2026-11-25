@@ -4,12 +4,12 @@ Billetera de boletas, códigos de retiro y comparador de bioequivalentes para Ch
 Aplicación Android 100% Kotlin + Jetpack Compose (Material 3), MVVM + Repository.
 
 ## Características
-- Registro de tratamientos con ciclo de retiro, día de corte seguro, cobertura y tope mensual.
+- Registro de tratamientos con ciclo de retiro y día de corte seguro.
 - Lectura offline de boletas y envases con ML Kit (modelos empaquetados): códigos de barras, fechas, montos CLP y sugerencia de medicamento contrastada con `assets/bioequivalentes_seed.json`.
 - Aprendizaje local código de barras → medicamento (Room), sin servicios externos.
 - Modo Caja con código ZXing a pantalla completa, brillo al 100% y zoom de la boleta.
 - Alarmas exactas con notificación preventiva (3 días antes) y el día del retiro, reprogramadas tras reiniciar.
-- Comparador de precios referenciales Ley Cenabast e historial con estados de reembolso.
+- Comparador de precios referenciales Ley Cenabast e historial de retiros.
 - Respaldo/importación ZIP (base de datos + fotos) mediante SAF.
 - AdMob solo con IDs de prueba oficiales de Google y toggle Pro (sin anuncios) en DataStore.
 

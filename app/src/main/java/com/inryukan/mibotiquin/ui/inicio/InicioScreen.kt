@@ -95,9 +95,8 @@ fun InicioScreen(
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.height(12.dp))
-                        ResumenFila("Gasto real", Formato.clp(state.gastoMesClp))
-                        ResumenFila("Ahorro estimado", Formato.clp(state.ahorroEstimadoClp))
-                        ResumenFila("Reembolsos pendientes", state.reembolsosPendientes.toString())
+                        ResumenFila("Retiros registrados", state.totalRetiros.toString())
+                        ResumenFila("Próximo retiro", state.proximoRetiro ?: "Sin retiros registrados")
                     }
                 }
             }
@@ -152,7 +151,7 @@ fun InicioScreen(
             if (state.tratamientos.isEmpty()) {
                 item {
                     Text(
-                        text = "Aún no hay tratamientos. Registra tu primer retiro para ver aquí los próximos cupos y ahorros.",
+                        text = "Aún no hay tratamientos. Registra tu primer retiro para ver aquí los próximos cupos.",
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
@@ -163,7 +162,7 @@ fun InicioScreen(
                     Column(Modifier.padding(16.dp)) {
                         Text(item.medicamento.nombreComercial, fontWeight = FontWeight.Bold)
                         Text(
-                            "${item.medicamento.principioActivo} · ${item.medicamento.dosisPresentacion}",
+                            item.medicamento.dosisPresentacion,
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Spacer(Modifier.height(8.dp))
@@ -173,13 +172,6 @@ fun InicioScreen(
                             fontWeight = FontWeight.SemiBold
                         )
                         Text("Próximo retiro: ${com.inryukan.mibotiquin.util.Fechas.texto(item.proximoRetiro)}")
-                        if (item.medicamento.requiereRecetaFisica) {
-                            Text(
-                                "Requiere receta física",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.error
-                            )
-                        }
                         Spacer(Modifier.height(8.dp))
                         Button(
                             onClick = { onCaja(item.medicamento.id) },

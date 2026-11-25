@@ -4,13 +4,12 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.zxing.BarcodeFormat
-import com.inryukan.mibotiquin.data.local.entity.EstadoReembolso
 import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
 import com.inryukan.mibotiquin.data.local.entity.RetiroBoletaEntity
 import com.inryukan.mibotiquin.data.repository.BotiquinRepository
 import com.inryukan.mibotiquin.domain.AlarmScheduler
-import com.inryukan.mibotiquin.domain.BoletaAnalyzer
 import com.inryukan.mibotiquin.domain.BoletaAnalysisResult
+import com.inryukan.mibotiquin.domain.BoletaAnalyzer
 import com.inryukan.mibotiquin.domain.CicloCalculator
 import com.inryukan.mibotiquin.domain.ModoAnalisis
 import com.inryukan.mibotiquin.util.Fechas
@@ -24,31 +23,22 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 enum class Campo {
-    NOMBRE, PRINCIPIO, DOSIS, CICLO, DIA_CORTE, COBERTURA, TOPE,
-    FECHA, FARMACIA, PRECIO, COPAGO, CODIGO
+    NOMBRE, DOSIS, CICLO, DIA_CORTE, FECHA, FARMACIA, CODIGO
 }
 
 data class RegistrarUiState(
     val medicamentos: List<MedicamentoEntity> = emptyList(),
     val medicamentoSeleccionadoId: Long? = null,
     val nombre: String = "",
-    val principio: String = "",
     val dosis: String = "",
     val cicloDias: String = "30",
     val diaCorte: String = "",
-    val cobertura: String = "",
-    val tope: String = "",
-    val esBioequivalente: Boolean = true,
-    val requiereReceta: Boolean = false,
     val fecha: String = Fechas.texto(java.time.LocalDate.now()),
     val farmacia: String = "",
-    val precioNormal: String = "",
-    val copago: String = "",
     val codigoValor: String = "",
     val codigoFormato: BarcodeFormat? = null,
     val rutaImagen: String? = null,
     val analisis: BoletaAnalysisResult? = null,
-    val pendienteReembolso: Boolean = false,
     val procesando: Boolean = false,
     val guardando: Boolean = false,
     val error: String? = null
@@ -78,28 +68,15 @@ class RegistrarRetiroViewModel(
         _state.update { s ->
             when (campo) {
                 Campo.NOMBRE -> s.copy(nombre = valor)
-                Campo.PRINCIPIO -> s.copy(principio = valor)
                 Campo.DOSIS -> s.copy(dosis = valor)
                 Campo.CICLO -> s.copy(cicloDias = valor)
                 Campo.DIA_CORTE -> s.copy(diaCorte = valor)
-                Campo.COBERTURA -> s.copy(cobertura = valor)
-                Campo.TOPE -> s.copy(tope = valor)
                 Campo.FECHA -> s.copy(fecha = valor)
                 Campo.FARMACIA -> s.copy(farmacia = valor)
-                Campo.PRECIO -> s.copy(precioNormal = valor)
-                Campo.COPAGO -> s.copy(copago = valor)
-                Campo.CODIGO -> s.copy(codigoValor = valor, codigoFormato = s.codigoFormato ?: BarcodeFormat.CODE_128)
-            }
-        }
-    }
-
-    fun cambiarBool(campo: String, valor: Boolean) {
-        _state.update { s ->
-            when (campo) {
-                "bio" -> s.copy(esBioequivalente = valor)
-                "receta" -> s.copy(requiereReceta = valor)
-                "reembolso" -> s.copy(pendienteReembolso = valor)
-                else -> s
+                Campo.CODIGO -> s.copy(
+                    codigoValor = valor,
+                    codigoFormato = s.codigoFormato ?: BarcodeFormat.CODE_128
+                )
             }
         }
     }
@@ -115,18 +92,9 @@ class RegistrarRetiroViewModel(
         return estado.copy(
             medicamentoSeleccionadoId = medicamento.id,
             nombre = texto(estado.nombre, medicamento.nombreComercial),
-            principio = texto(estado.principio, medicamento.principioActivo),
             dosis = texto(estado.dosis, medicamento.dosisPresentacion),
             cicloDias = texto(estado.cicloDias, medicamento.cicloDias.toString()),
-            diaCorte = texto(estado.diaCorte, medicamento.diaCorteSeguro?.toString().orEmpty()),
-            cobertura = texto(estado.cobertura, medicamento.porcentajeCobertura?.toString().orEmpty()),
-            tope = texto(estado.tope, medicamento.topeMensualClp?.toString().orEmpty()),
-            esBioequivalente = if (soloSiVacio && estado.nombre.isNotBlank()) {
-                estado.esBioequivalente
-            } else {
-                medicamento.esBioequivalente
-            },
-            requiereReceta = medicamento.requiereRecetaFisica
+            diaCorte = texto(estado.diaCorte, medicamento.diaCorteSeguro?.toString().orEmpty())
         )
     }
 
@@ -143,9 +111,7 @@ class RegistrarRetiroViewModel(
         _state.update { s ->
             s.copy(
                 nombre = sugerencia.nombreComercial.ifBlank { s.nombre },
-                principio = sugerencia.principioActivo.ifBlank { s.principio },
-                dosis = sugerencia.dosisPresentacion.ifBlank { s.dosis },
-                esBioequivalente = sugerencia.esBioequivalente
+                dosis = sugerencia.dosisPresentacion.ifBlank { s.dosis }
             )
         }
     }
@@ -166,9 +132,7 @@ class RegistrarRetiroViewModel(
                             codigoValor = resultado.codigos.firstOrNull()?.valor ?: s.codigoValor,
                             codigoFormato = resultado.codigos.firstOrNull()?.formato ?: s.codigoFormato,
                             fecha = resultado.fechas.firstOrNull()?.replace('-', '/') ?: s.fecha,
-                            farmacia = resultado.farmaciaSugerida ?: s.farmacia,
-                            precioNormal = resultado.montos.firstOrNull()?.replace("$", "").orEmpty()
-                                .ifBlank { s.precioNormal }
+                            farmacia = resultado.farmaciaSugerida ?: s.farmacia
                         )
                         if (conocido != null) aplicarMedicamento(base, conocido, soloSiVacio = true) else base
                     }
@@ -192,10 +156,6 @@ class RegistrarRetiroViewModel(
         _state.update { it.copy(fecha = valor.replace('-', '/')) }
     }
 
-    fun usarMonto(valor: String) {
-        _state.update { it.copy(precioNormal = valor.replace("$", "").trim()) }
-    }
-
     private suspend fun guardarAsociaciones(
         codigos: List<Pair<String, Int?>>,
         medicamentoId: Long
@@ -207,8 +167,8 @@ class RegistrarRetiroViewModel(
 
     fun guardar() {
         val s = _state.value
-        if (s.nombre.isBlank() || s.principio.isBlank()) {
-            _state.update { it.copy(error = "Ingresa nombre comercial y principio activo") }
+        if (s.nombre.isBlank()) {
+            _state.update { it.copy(error = "Ingresa el nombre del medicamento") }
             return
         }
         viewModelScope.launch {
@@ -220,14 +180,9 @@ class RegistrarRetiroViewModel(
                 val medicamentoId = s.medicamentoSeleccionadoId ?: repository.guardarMedicamento(
                     MedicamentoEntity(
                         nombreComercial = s.nombre.trim(),
-                        principioActivo = s.principio.trim(),
                         dosisPresentacion = s.dosis.trim().ifBlank { "Sin dosis especificada" },
-                        esBioequivalente = s.esBioequivalente,
-                        requiereRecetaFisica = s.requiereReceta,
                         cicloDias = ciclo,
-                        diaCorteSeguro = diaCorte,
-                        porcentajeCobertura = s.cobertura.toIntOrNull()?.coerceIn(0, 100),
-                        topeMensualClp = s.tope.toIntOrNull()?.takeIf { it > 0 }
+                        diaCorteSeguro = diaCorte
                     )
                 )
                 val medicamento = repository.medicamento(medicamentoId)
@@ -239,16 +194,9 @@ class RegistrarRetiroViewModel(
                         CicloCalculator.proximoRetiro(fechaMillis, ciclo, diaCorte)
                     ),
                     farmaciaNombre = s.farmacia.trim().ifBlank { null },
-                    precioNormalClp = s.precioNormal.filter { it.isDigit() }.toIntOrNull(),
-                    copagoPagadoClp = s.copago.filter { it.isDigit() }.toIntOrNull(),
                     codigoBarrasValor = s.codigoValor.trim().ifBlank { null },
                     codigoBarrasFormato = s.codigoFormato?.ordinal,
-                    rutaImagenBoleta = s.rutaImagen,
-                    estadoReembolso = if (s.pendienteReembolso) {
-                        EstadoReembolso.PENDIENTE_SEGURO
-                    } else {
-                        EstadoReembolso.NO_APLICA
-                    }
+                    rutaImagenBoleta = s.rutaImagen
                 )
                 val retiroId = repository.guardarRetiro(retiro)
                 val codigos: MutableList<Pair<String, Int?>> =

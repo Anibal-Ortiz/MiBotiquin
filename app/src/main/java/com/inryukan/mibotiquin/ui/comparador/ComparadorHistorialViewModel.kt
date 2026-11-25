@@ -2,7 +2,6 @@ package com.inryukan.mibotiquin.ui.comparador
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.inryukan.mibotiquin.data.local.entity.EstadoReembolso
 import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
 import com.inryukan.mibotiquin.data.model.Bioequivalente
 import com.inryukan.mibotiquin.data.repository.BotiquinRepository
@@ -40,22 +39,12 @@ class ComparadorHistorialViewModel(
         query.value = texto
     }
 
-    fun marcarReembolsado(id: Long) {
-        viewModelScope.launch {
-            repository.actualizarEstadoRetiro(id, EstadoReembolso.REEMBOLSADO)
-            _mensaje.emit("Boleta marcada como reembolsada")
-        }
-    }
-
     fun crearTratamiento(item: Bioequivalente) {
         viewModelScope.launch {
             repository.guardarMedicamento(
                 MedicamentoEntity(
                     nombreComercial = item.marcaComercial,
-                    principioActivo = item.principioActivo,
-                    dosisPresentacion = item.presentacion,
-                    esBioequivalente = item.bioequivalente,
-                    requiereRecetaFisica = true
+                    dosisPresentacion = item.presentacion
                 )
             )
             _mensaje.emit("Tratamiento agregado: ${item.marcaComercial}")

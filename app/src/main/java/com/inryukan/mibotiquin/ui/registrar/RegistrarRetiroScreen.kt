@@ -18,14 +18,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
@@ -38,7 +36,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -149,7 +146,6 @@ fun RegistrarRetiroScreen(
                 }
             }
 
-            CampoTexto("Principio activo", state.principio, onCambio = { viewModel.actualizar(Campo.PRINCIPIO, it) })
             CampoTexto("Dosis / presentación", state.dosis, onCambio = { viewModel.actualizar(Campo.DOSIS, it) })
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -166,36 +162,6 @@ fun RegistrarRetiroScreen(
                     tipo = KeyboardType.Number
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                CampoTexto(
-                    "Cobertura %", state.cobertura,
-                    { viewModel.actualizar(Campo.COBERTURA, it) },
-                    modifier = Modifier.weight(1f),
-                    tipo = KeyboardType.Number
-                )
-                CampoTexto(
-                    "Tope mensual CLP", state.tope,
-                    { viewModel.actualizar(Campo.TOPE, it) },
-                    modifier = Modifier.weight(1f),
-                    tipo = KeyboardType.Number
-                )
-            }
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(
-                    checked = state.esBioequivalente,
-                    onCheckedChange = { viewModel.cambiarBool("bio", it) }
-                )
-                Text("Bioequivalente")
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(
-                    checked = state.requiereReceta,
-                    onCheckedChange = { viewModel.cambiarBool("receta", it) }
-                )
-                Text("Requiere receta física")
-            }
-
             Text("Boleta", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(
@@ -253,7 +219,6 @@ fun RegistrarRetiroScreen(
                                     Text(
                                         listOfNotNull(
                                             sugerencia.nombreComercial.ifBlank { null },
-                                            sugerencia.principioActivo.ifBlank { null },
                                             sugerencia.dosisPresentacion.ifBlank { null }
                                         ).joinToString(" · ")
                                     )
@@ -290,42 +255,11 @@ fun RegistrarRetiroScreen(
                         }
                     }
                 }
-                if (analisis.montos.isNotEmpty()) {
-                    Text("Montos detectados (CLP)", style = MaterialTheme.typography.labelLarge)
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(analisis.montos) { monto ->
-                            FilterChip(
-                                selected = state.precioNormal == monto.replace("$", "").trim(),
-                                onClick = { viewModel.usarMonto(monto) },
-                                label = { Text(monto) }
-                            )
-                        }
-                    }
-                }
             }
 
             CampoTexto("Fecha de retiro (dd/MM/aaaa)", state.fecha, { viewModel.actualizar(Campo.FECHA, it) })
             CampoTexto("Farmacia", state.farmacia, onCambio = { viewModel.actualizar(Campo.FARMACIA, it) })
-            CampoTexto(
-                "Precio normal CLP", state.precioNormal,
-                { viewModel.actualizar(Campo.PRECIO, it) },
-                tipo = KeyboardType.Number
-            )
-            CampoTexto(
-                "Copago pagado CLP", state.copago,
-                { viewModel.actualizar(Campo.COPAGO, it) },
-                tipo = KeyboardType.Number
-            )
             CampoTexto("Código de barras", state.codigoValor, onCambio = { viewModel.actualizar(Campo.CODIGO, it) })
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Switch(
-                    checked = state.pendienteReembolso,
-                    onCheckedChange = { viewModel.cambiarBool("reembolso", it) }
-                )
-                Spacer(Modifier.padding(4.dp))
-                Text("Pendiente de reembolso en seguro")
-            }
 
             state.error?.let { Text("Error: $it", color = MaterialTheme.colorScheme.error) }
 

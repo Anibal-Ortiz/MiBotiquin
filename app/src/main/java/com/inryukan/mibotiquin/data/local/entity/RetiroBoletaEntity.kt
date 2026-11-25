@@ -24,11 +24,8 @@ data class RetiroBoletaEntity(
     val fechaRetiroMillis: Long,
     val proximoRetiroMillis: Long,
     val farmaciaNombre: String? = null,
-    val precioNormalClp: Int? = null,
-    val copagoPagadoClp: Int? = null,
     val codigoBarrasValor: String? = null,
     /** ZXing BarcodeFormat ordinal, as produced by BoletaAnalyzer. */
     val codigoBarrasFormato: Int? = null,
-    val rutaImagenBoleta: String? = null,
-    val estadoReembolso: EstadoReembolso = EstadoReembolso.NO_APLICA
+    val rutaImagenBoleta: String? = null
 )

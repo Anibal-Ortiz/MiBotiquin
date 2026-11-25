@@ -5,7 +5,6 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.inryukan.mibotiquin.data.local.entity.EstadoReembolso
 import com.inryukan.mibotiquin.data.local.entity.RetiroBoletaEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -41,9 +40,6 @@ interface RetiroBoletaDao {
 
     @Update
     suspend fun update(retiro: RetiroBoletaEntity)
-
-    @Query("UPDATE retiros_boleta SET estadoReembolso = :estado WHERE id = :id")
-    suspend fun setEstado(id: Long, estado: EstadoReembolso)
 
     @Query("DELETE FROM retiros_boleta")
     suspend fun deleteAll()

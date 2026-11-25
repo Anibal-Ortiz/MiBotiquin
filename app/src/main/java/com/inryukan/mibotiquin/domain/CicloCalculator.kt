@@ -1,7 +1,5 @@
 package com.inryukan.mibotiquin.domain
 
-import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
-import com.inryukan.mibotiquin.data.local.entity.RetiroBoletaEntity
 import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
@@ -48,26 +46,6 @@ object CicloCalculator {
             dias <= 0 -> "Disponible hoy"
             dias == 1 -> "Falta 1 día"
             else -> "Faltan $dias días"
-        }
-    }
-
-    /** Days left before the monthly insurance cap resets, or null if there is no cap. */
-    fun diasParaCierreTope(medicamento: MedicamentoEntity, hoy: LocalDate = LocalDate.now()): Int? {
-        if (medicamento.topeMensualClp == null) return null
-        return java.time.temporal.ChronoUnit.DAYS.between(
-            hoy,
-            YearMonth.from(hoy).atEndOfMonth()
-        ).toInt()
-    }
-
-    /** Estimated saving on one purchase using the insurer coverage percentage. */
-    fun ahorroEstimado(retiro: RetiroBoletaEntity, porcentajeCobertura: Int?): Int {
-        val precio = retiro.precioNormalClp ?: return 0
-        val copago = retiro.copagoPagadoClp
-        return when {
-            copago != null && copago < precio -> precio - copago
-            porcentajeCobertura != null -> precio * porcentajeCobertura.coerceIn(0, 100) / 100
-            else -> 0
         }
     }
 }

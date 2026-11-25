@@ -1,7 +1,6 @@
 package com.inryukan.mibotiquin.data.repository
 
 import com.inryukan.mibotiquin.data.backup.BackupPayload
-import com.inryukan.mibotiquin.data.local.entity.EstadoReembolso
 import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
 import com.inryukan.mibotiquin.data.local.entity.RetiroBoletaEntity
 import kotlinx.coroutines.flow.Flow
@@ -18,7 +17,6 @@ interface BotiquinRepository {
     suspend fun ultimoRetiro(medicamentoId: Long): RetiroBoletaEntity?
     suspend fun guardarMedicamento(medicamento: MedicamentoEntity): Long
     suspend fun guardarRetiro(retiro: RetiroBoletaEntity): Long
-    suspend fun actualizarEstadoRetiro(id: Long, estado: EstadoReembolso)
     suspend fun retirosProximos(desde: Long, hasta: Long): List<RetiroBoletaEntity>
 
     suspend fun guardarAsociacionCodigo(codigo: String, medicamentoId: Long, formatoOrdinal: Int?)

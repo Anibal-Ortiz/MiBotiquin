@@ -4,7 +4,6 @@ import androidx.room.withTransaction
 import com.inryukan.mibotiquin.data.backup.BackupPayload
 import com.inryukan.mibotiquin.data.local.AppDatabase
 import com.inryukan.mibotiquin.data.local.entity.CodigoMedicamentoEntity
-import com.inryukan.mibotiquin.data.local.entity.EstadoReembolso
 import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
 import com.inryukan.mibotiquin.data.local.entity.RetiroBoletaEntity
 import kotlinx.coroutines.flow.Flow
@@ -36,9 +35,6 @@ class BotiquinRepositoryImpl(private val database: AppDatabase) : BotiquinReposi
         medicamentoDao.insert(medicamento)
 
     override suspend fun guardarRetiro(retiro: RetiroBoletaEntity): Long = retiroDao.insert(retiro)
-
-    override suspend fun actualizarEstadoRetiro(id: Long, estado: EstadoReembolso) =
-        retiroDao.setEstado(id, estado)
 
     override suspend fun retirosProximos(desde: Long, hasta: Long): List<RetiroBoletaEntity> =
         retiroDao.proximosEntre(desde, hasta)

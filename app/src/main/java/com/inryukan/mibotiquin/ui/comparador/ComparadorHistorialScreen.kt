@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Tab
@@ -34,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inryukan.mibotiquin.MiBotiquinApp
-import com.inryukan.mibotiquin.data.local.entity.EstadoReembolso
 import com.inryukan.mibotiquin.ui.AppViewModelFactory
 import com.inryukan.mibotiquin.ui.components.AdBannerBar
 import com.inryukan.mibotiquin.util.Fechas
@@ -116,39 +114,18 @@ fun ComparadorHistorialScreen(
                 }
             }
         } else {
-            var filtro by remember { mutableStateOf<EstadoReembolso?>(null) }
-            Row(
-                modifier = Modifier.padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                listOf(null, EstadoReembolso.NO_APLICA, EstadoReembolso.PENDIENTE_SEGURO, EstadoReembolso.REEMBOLSADO)
-                    .forEach { estado ->
-                        FilterChip(
-                            selected = filtro == estado,
-                            onClick = { filtro = estado },
-                            label = { Text(estado?.name ?: "Todos") }
-                        )
-                    }
-            }
-            val visibles = historial.filter { filtro == null || it.estadoReembolso == filtro }
             LazyColumn(
                 modifier = Modifier.weight(1f),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                items(visibles) { retiro ->
+                items(historial) { retiro ->
                     Card(modifier = Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp)) {
                             Text("Retiro ${Fechas.texto(retiro.fechaRetiroMillis)}", fontWeight = FontWeight.Bold)
                             Text(retiro.farmaciaNombre ?: "Farmacia no registrada")
-                            Text("Normal: ${Formato.clp(retiro.precioNormalClp)} · Copago: ${Formato.clp(retiro.copagoPagadoClp)}")
-                            Text("Estado: ${retiro.estadoReembolso.name}")
-                            if (retiro.estadoReembolso == EstadoReembolso.PENDIENTE_SEGURO) {
-                                Spacer(Modifier.height(8.dp))
-                                Button(onClick = { viewModel.marcarReembolsado(retiro.id) }) {
-                                    Text("Marcar reembolsado")
-                                }
-                            }
+                            retiro.codigoBarrasValor?.let { Text("Código: $it") }
+                            Text("Próximo retiro: ${Fechas.texto(retiro.proximoRetiroMillis)}")
                         }
                     }
                 }

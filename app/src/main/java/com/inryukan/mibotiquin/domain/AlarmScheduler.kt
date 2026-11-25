@@ -57,7 +57,6 @@ class AlarmScheduler(
         val texto = buildString {
             append(medicamento.dosisPresentacion)
             retiro.farmaciaNombre?.let { append(" · ").append(it) }
-            if (medicamento.requiereRecetaFisica) append(" · Lleva tu receta física")
         }
 
         val requestCode = baseRequestCode(retiro.id) + tipo

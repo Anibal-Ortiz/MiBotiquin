@@ -30,9 +30,7 @@ data class BarcodeDetectado(
 
 data class MedicamentoSugerido(
     val nombreComercial: String,
-    val principioActivo: String,
     val dosisPresentacion: String,
-    val esBioequivalente: Boolean,
     val evidencia: String
 )
 
@@ -40,7 +38,6 @@ data class BoletaAnalysisResult(
     val rutaImagen: String,
     val codigos: List<BarcodeDetectado>,
     val fechas: List<String>,
-    val montos: List<String>,
     val farmaciaSugerida: String?,
     val medicamentoSugerido: MedicamentoSugerido?,
     val lineasEvidencia: List<String>,
@@ -100,7 +97,6 @@ class BoletaAnalyzer(private val context: Context) {
             rutaImagen = archivo.absolutePath,
             codigos = codigos,
             fechas = RegexBoleta.fechas(texto).take(20),
-            montos = RegexBoleta.montos(texto).take(20),
             farmaciaSugerida = if (modo == ModoAnalisis.BOLETA) buscarFarmacia(texto) else null,
             medicamentoSugerido = sugerirMedicamento(texto),
             lineasEvidencia = texto.lines()
@@ -112,34 +108,22 @@ class BoletaAnalyzer(private val context: Context) {
     }
 
     private fun sugerirMedicamento(texto: String): MedicamentoSugerido? {
-        val coincidencia = semilla.buscarEnTexto(texto).firstOrNull()
-        val principioDetectado = NormalizadorTexto.primerPrincipioEnTexto(
-            texto,
-            semilla.todos.map { it.principioActivo }.distinct()
-        )
+        val coincidencia = semilla.buscarEnTexto(texto).firstOrNull() ?: return null
         val dosis = NormalizadorTexto.extraerDosis(texto)
         val presentacion = NormalizadorTexto.extraerPresentacion(texto)
         val dosisFinal = listOfNotNull(dosis, presentacion).joinToString(" · ")
 
-        if (coincidencia == null && principioDetectado == null && dosisFinal.isBlank()) return null
-
         return MedicamentoSugerido(
-            nombreComercial = coincidencia?.marcaComercial.orEmpty(),
-            principioActivo = coincidencia?.principioActivo ?: principioDetectado.orEmpty(),
-            dosisPresentacion = dosisFinal.ifBlank { coincidencia?.presentacion.orEmpty() },
-            esBioequivalente = coincidencia?.bioequivalente ?: false,
-            evidencia = buscarEvidencia(texto, coincidencia?.marcaComercial, principioDetectado)
+            nombreComercial = coincidencia.marcaComercial,
+            dosisPresentacion = dosisFinal.ifBlank { coincidencia.presentacion },
+            evidencia = buscarEvidencia(texto, coincidencia.marcaComercial)
         )
     }
 
-    private fun buscarEvidencia(
-        texto: String,
-        marca: String?,
-        principio: String?
-    ): String {
+    private fun buscarEvidencia(texto: String, marca: String): String {
         val sinEvidencia = "Sin línea de evidencia legible"
-        val terminos = listOfNotNull(marca, principio)
-            .flatMap { NormalizadorTexto.normalizar(it).split(Regex("[^a-z0-9]+")) }
+        val terminos = NormalizadorTexto.normalizar(marca)
+            .split(Regex("[^a-z0-9]+"))
             .filter { it.length >= 4 }
             .distinct()
         if (terminos.isEmpty()) return sinEvidencia

@@ -24,9 +24,8 @@ data class TratamientoItem(
 )
 
 data class InicioUiState(
-    val gastoMesClp: Int = 0,
-    val ahorroEstimadoClp: Int = 0,
-    val reembolsosPendientes: Int = 0,
+    val totalRetiros: Int = 0,
+    val proximoRetiro: String? = null,
     val tratamientos: List<TratamientoItem> = emptyList(),
     val isPro: Boolean = false
 )
@@ -41,9 +40,8 @@ class InicioViewModel(
     val uiState: StateFlow<InicioUiState> = combine(
         repository.observeMedicamentos(),
         repository.observeRetiros(),
-        repository.observeRetirosDelMes(Fechas.inicioMes(hoy), Fechas.finMes(hoy)),
         preferences.isPro
-    ) { medicamentos, retiros, delMes, isPro ->
+    ) { medicamentos, retiros, isPro ->
         val porMedicamento = retiros.groupBy { it.medicamentoId }
 
         val tratamientos = medicamentos
@@ -60,36 +58,22 @@ class InicioViewModel(
                         hoy
                     )
                 }
-                var urgencia = CicloCalculator.etiquetaUrgencia(proximo, hoy)
-                val cierre = CicloCalculator.diasParaCierreTope(medicamento, hoy)
-                if (cierre != null && cierre in 0..7 && ultimo != null) {
-                    urgencia += " · Tope seguro cierra en $cierre días"
-                }
                 TratamientoItem(
                     medicamento = medicamento,
                     ultimoRetiro = ultimo,
                     proximoRetiro = proximo,
-                    urgencia = urgencia,
+                    urgencia = CicloCalculator.etiquetaUrgencia(proximo, hoy),
                     codigoValor = ultimo?.codigoBarrasValor,
                     formatoOrdinal = ultimo?.codigoBarrasFormato
                 )
             }
             .sortedWith(compareBy<TratamientoItem> { it.proximoRetiro }.thenBy { it.medicamento.nombreComercial })
 
-        val idsPorMedicamento = medicamentos.associateBy { it.id }
-        val gasto = delMes.sumOf { it.copagoPagadoClp ?: it.precioNormalClp ?: 0 }
-        val ahorro = delMes.sumOf { retiro ->
-            CicloCalculator.ahorroEstimado(
-                retiro,
-                idsPorMedicamento[retiro.medicamentoId]?.porcentajeCobertura
-            )
-        }
-        val pendientes = retiros.count { it.estadoReembolso.name == "PENDIENTE_SEGURO" }
+        val proximoGlobal = tratamientos.minByOrNull { it.proximoRetiro }?.proximoRetiro
 
         InicioUiState(
-            gastoMesClp = gasto,
-            ahorroEstimadoClp = ahorro,
-            reembolsosPendientes = pendientes,
+            totalRetiros = retiros.size,
+            proximoRetiro = proximoGlobal?.let { Fechas.texto(it) },
             tratamientos = tratamientos,
             isPro = isPro
         )

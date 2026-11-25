@@ -61,11 +61,6 @@ object NormalizadorTexto {
             .map { it.first }
     }
 
-    fun primerPrincipioEnTexto(texto: String, principios: List<String>): String? {
-        val normalizado = normalizar(texto)
-        return principios.firstOrNull { normalizado.contains(normalizar(it)) }
-    }
-
     private fun tokens(texto: String): List<String> =
         texto.split(Regex("[^a-z0-9]+"))
             .filter { it.length >= 3 && it !in palabrasGenericas }
