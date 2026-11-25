@@ -1,0 +1,21 @@
+# Local settings / credentials
+/local.properties
+/.gradle
+gradle.properties.local
+
+# Build outputs
+/build
+/app/build
+/.cxx
+/.externalNativeBuild
+
+# IDE
+/.idea
+*.iml
+*.ipr
+*.iws
+
+# OS / misc
+.DS_Store
+/captures
+.externalNativeBuild

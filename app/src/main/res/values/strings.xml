@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MiBotiquín CLP</string>
+    <string name="notification_channel_retiro">Retiro de medicamentos</string>
+    <string name="notification_channel_recordatorio">Recordatorios de retiro</string>
+</resources>
