@@ -12,7 +12,7 @@ import com.google.android.gms.ads.AdView
 
 private const val TEST_BANNER_UNIT_ID = "ca-app-pub-3940256099942544/6300978111"
 
-/** Only rendered from Inicio and Comparador, and only while isPro == false. */
+/** Only rendered from Inicio, and only while isPro == false. */
 @Composable
 fun AdBannerBar(modifier: Modifier = Modifier) {
     AndroidView(

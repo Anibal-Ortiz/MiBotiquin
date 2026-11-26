@@ -12,7 +12,8 @@ import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import com.inryukan.mibotiquin.data.seed.BioequivalenteSeedRepository
+import com.inryukan.mibotiquin.data.predictor.MedicamentoPredictorRepository
+import com.inryukan.mibotiquin.data.predictor.SugerenciaPredictor
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -40,6 +41,7 @@ data class BoletaAnalysisResult(
     val fechas: List<String>,
     val farmaciaSugerida: String?,
     val medicamentoSugerido: MedicamentoSugerido?,
+    val medicamentosDetectados: List<SugerenciaPredictor> = emptyList(),
     val lineasEvidencia: List<String>,
     val modo: ModoAnalisis = ModoAnalisis.BOLETA
 )
@@ -47,7 +49,7 @@ data class BoletaAnalysisResult(
 /** Offline analysis of a boleta or a medicine box: bundled ML Kit models only. */
 class BoletaAnalyzer(private val context: Context) {
 
-    private val semilla by lazy { BioequivalenteSeedRepository(context) }
+    private val predictor by lazy { MedicamentoPredictorRepository(context) }
 
     suspend fun analizar(
         uri: Uri,
@@ -93,30 +95,25 @@ class BoletaAnalyzer(private val context: Context) {
         scanner.close()
         recognizer.close()
 
+        val detectados = predictor.sugerirVariosDesdeTexto(texto)
         BoletaAnalysisResult(
             rutaImagen = archivo.absolutePath,
             codigos = codigos,
             fechas = RegexBoleta.fechas(texto).take(20),
             farmaciaSugerida = if (modo == ModoAnalisis.BOLETA) buscarFarmacia(texto) else null,
-            medicamentoSugerido = sugerirMedicamento(texto),
+            medicamentoSugerido = detectados.firstOrNull()?.let { primera ->
+                MedicamentoSugerido(
+                    nombreComercial = primera.nombre,
+                    dosisPresentacion = primera.presentacion,
+                    evidencia = buscarEvidencia(texto, primera.nombre)
+                )
+            },
+            medicamentosDetectados = detectados,
             lineasEvidencia = texto.lines()
                 .map { it.trim() }
                 .filter { it.length in 4..90 }
                 .take(12),
             modo = modo
-        )
-    }
-
-    private fun sugerirMedicamento(texto: String): MedicamentoSugerido? {
-        val coincidencia = semilla.buscarEnTexto(texto).firstOrNull() ?: return null
-        val dosis = NormalizadorTexto.extraerDosis(texto)
-        val presentacion = NormalizadorTexto.extraerPresentacion(texto)
-        val dosisFinal = listOfNotNull(dosis, presentacion).joinToString(" · ")
-
-        return MedicamentoSugerido(
-            nombreComercial = coincidencia.marcaComercial,
-            dosisPresentacion = dosisFinal.ifBlank { coincidencia.presentacion },
-            evidencia = buscarEvidencia(texto, coincidencia.marcaComercial)
         )
     }
 

@@ -9,17 +9,28 @@ import androidx.room.PrimaryKey
     tableName = "retiros_boleta",
     foreignKeys = [
         ForeignKey(
+            entity = RecetaEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["recetaId"],
+            onDelete = ForeignKey.CASCADE
+        ),
+        ForeignKey(
             entity = MedicamentoEntity::class,
             parentColumns = ["id"],
             childColumns = ["medicamentoId"],
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index(value = ["medicamentoId"]), Index(value = ["fechaRetiroMillis"])]
+    indices = [
+        Index(value = ["recetaId"]),
+        Index(value = ["medicamentoId"]),
+        Index(value = ["fechaRetiroMillis"])
+    ]
 )
 data class RetiroBoletaEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
+    val recetaId: Long,
     val medicamentoId: Long,
     val fechaRetiroMillis: Long,
     val proximoRetiroMillis: Long,

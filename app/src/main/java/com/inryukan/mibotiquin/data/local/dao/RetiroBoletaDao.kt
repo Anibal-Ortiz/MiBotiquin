@@ -23,6 +23,15 @@ interface RetiroBoletaDao {
     @Query("SELECT * FROM retiros_boleta WHERE medicamentoId = :medicamentoId ORDER BY fechaRetiroMillis DESC LIMIT 1")
     suspend fun ultimoPorMedicamento(medicamentoId: Long): RetiroBoletaEntity?
 
+    @Query("SELECT * FROM retiros_boleta WHERE recetaId = :recetaId AND medicamentoId = :medicamentoId ORDER BY fechaRetiroMillis DESC LIMIT 1")
+    suspend fun porRecetaYMedicamento(recetaId: Long, medicamentoId: Long): RetiroBoletaEntity?
+
+    @Query("SELECT * FROM retiros_boleta WHERE recetaId = :recetaId")
+    suspend fun porReceta(recetaId: Long): List<RetiroBoletaEntity>
+
+    @Query("DELETE FROM retiros_boleta WHERE recetaId = :recetaId")
+    suspend fun deletePorReceta(recetaId: Long)
+
     @Query("SELECT * FROM retiros_boleta WHERE id = :id")
     suspend fun getById(id: Long): RetiroBoletaEntity?
 

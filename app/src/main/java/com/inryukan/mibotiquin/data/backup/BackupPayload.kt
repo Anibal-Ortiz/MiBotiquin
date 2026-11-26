@@ -2,6 +2,8 @@ package com.inryukan.mibotiquin.data.backup
 
 import com.inryukan.mibotiquin.data.local.entity.CodigoMedicamentoEntity
 import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
+import com.inryukan.mibotiquin.data.local.entity.RecetaEntity
+import com.inryukan.mibotiquin.data.local.entity.RecetaMedicamentoEntity
 import com.inryukan.mibotiquin.data.local.entity.RetiroBoletaEntity
 import org.json.JSONArray
 import org.json.JSONObject
@@ -10,7 +12,9 @@ data class BackupPayload(
     val version: Int = 1,
     val medicamentos: List<MedicamentoEntity>,
     val retiros: List<RetiroBoletaEntity>,
-    val codigos: List<CodigoMedicamentoEntity> = emptyList()
+    val codigos: List<CodigoMedicamentoEntity> = emptyList(),
+    val recetas: List<RecetaEntity> = emptyList(),
+    val recetaMedicamentos: List<RecetaMedicamentoEntity> = emptyList()
 ) {
     fun toJson(): String {
         val root = JSONObject()
@@ -35,6 +39,7 @@ data class BackupPayload(
             retirosJson.put(
                 JSONObject()
                     .put("id", r.id)
+                    .put("recetaId", r.recetaId)
                     .put("medicamentoId", r.medicamentoId)
                     .put("fechaRetiroMillis", r.fechaRetiroMillis)
                     .put("proximoRetiroMillis", r.proximoRetiroMillis)
@@ -56,6 +61,29 @@ data class BackupPayload(
             )
         }
         root.put("codigos", codigosJson)
+
+        val recetasJson = JSONArray()
+        recetas.forEach { r ->
+            recetasJson.put(
+                JSONObject()
+                    .put("id", r.id)
+                    .put("fechaEmisionMillis", r.fechaEmisionMillis)
+                    .put("notas", r.notas)
+                    .put("activa", r.activa)
+            )
+        }
+        root.put("recetas", recetasJson)
+
+        val vinculosJson = JSONArray()
+        recetaMedicamentos.forEach { v ->
+            vinculosJson.put(
+                JSONObject()
+                    .put("recetaId", v.recetaId)
+                    .put("medicamentoId", v.medicamentoId)
+                    .put("orden", v.orden)
+            )
+        }
+        root.put("recetaMedicamentos", vinculosJson)
         return root.toString()
     }
 
@@ -79,6 +107,7 @@ data class BackupPayload(
                 val o = retirosJson.getJSONObject(i)
                 RetiroBoletaEntity(
                     id = o.getLong("id"),
+                    recetaId = o.optLong("recetaId", 0L),
                     medicamentoId = o.getLong("medicamentoId"),
                     fechaRetiroMillis = o.getLong("fechaRetiroMillis"),
                     proximoRetiroMillis = o.getLong("proximoRetiroMillis"),
@@ -97,7 +126,33 @@ data class BackupPayload(
                     formatoOrdinal = o.optIntegerOrNull("formatoOrdinal")
                 )
             }
-            return BackupPayload(root.optInt("version", 1), medicamentos, retiros, codigos)
+            val recetasArray = root.optJSONArray("recetas") ?: JSONArray()
+            val recetas = (0 until recetasArray.length()).map { i ->
+                val o = recetasArray.getJSONObject(i)
+                RecetaEntity(
+                    id = o.getLong("id"),
+                    fechaEmisionMillis = o.getLong("fechaEmisionMillis"),
+                    notas = o.optStringOrNull("notas"),
+                    activa = o.optBoolean("activa", true)
+                )
+            }
+            val vinculosArray = root.optJSONArray("recetaMedicamentos") ?: JSONArray()
+            val recetaMedicamentos = (0 until vinculosArray.length()).map { i ->
+                val o = vinculosArray.getJSONObject(i)
+                RecetaMedicamentoEntity(
+                    recetaId = o.getLong("recetaId"),
+                    medicamentoId = o.getLong("medicamentoId"),
+                    orden = o.optInt("orden", 0)
+                )
+            }
+            return BackupPayload(
+                root.optInt("version", 1),
+                medicamentos,
+                retiros,
+                codigos,
+                recetas,
+                recetaMedicamentos
+            )
         }
 
         private fun JSONObject.optIntegerOrNull(key: String): Int? =

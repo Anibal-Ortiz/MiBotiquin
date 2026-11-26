@@ -8,18 +8,24 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.inryukan.mibotiquin.data.local.dao.CodigoMedicamentoDao
 import com.inryukan.mibotiquin.data.local.dao.MedicamentoDao
+import com.inryukan.mibotiquin.data.local.dao.RecetaDao
+import com.inryukan.mibotiquin.data.local.dao.RecetaMedicamentoDao
 import com.inryukan.mibotiquin.data.local.dao.RetiroBoletaDao
 import com.inryukan.mibotiquin.data.local.entity.CodigoMedicamentoEntity
 import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
+import com.inryukan.mibotiquin.data.local.entity.RecetaEntity
+import com.inryukan.mibotiquin.data.local.entity.RecetaMedicamentoEntity
 import com.inryukan.mibotiquin.data.local.entity.RetiroBoletaEntity
 
 @Database(
     entities = [
         MedicamentoEntity::class,
         RetiroBoletaEntity::class,
-        CodigoMedicamentoEntity::class
+        CodigoMedicamentoEntity::class,
+        RecetaEntity::class,
+        RecetaMedicamentoEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -27,6 +33,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun medicamentoDao(): MedicamentoDao
     abstract fun retiroDao(): RetiroBoletaDao
     abstract fun codigoMedicamentoDao(): CodigoMedicamentoDao
+    abstract fun recetaDao(): RecetaDao
+    abstract fun recetaMedicamentoDao(): RecetaMedicamentoDao
 
     companion object {
 
@@ -48,7 +56,6 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        /** Removes unused columns while preserving all retiros and their images/codes. */
         val MIGRATION_2_3 = object : Migration(2, 3) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL(
@@ -66,7 +73,6 @@ abstract class AppDatabase : RoomDatabase() {
                         "SELECT `id`, `nombreComercial`, `dosisPresentacion`, `cicloDias`, `diaCorteSeguro`, `activo` " +
                         "FROM `medicamentos`"
                 )
-
                 db.execSQL(
                     "CREATE TABLE `retiros_boleta_new` (" +
                         "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -76,9 +82,7 @@ abstract class AppDatabase : RoomDatabase() {
                         "`farmaciaNombre` TEXT, " +
                         "`codigoBarrasValor` TEXT, " +
                         "`codigoBarrasFormato` INTEGER, " +
-                        "`rutaImagenBoleta` TEXT, " +
-                        "FOREIGN KEY(`medicamentoId`) REFERENCES `medicamentos_new`(`id`) " +
-                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                        "`rutaImagenBoleta` TEXT)"
                 )
                 db.execSQL(
                     "INSERT INTO `retiros_boleta_new` " +
@@ -88,15 +92,12 @@ abstract class AppDatabase : RoomDatabase() {
                         "`farmaciaNombre`, `codigoBarrasValor`, `codigoBarrasFormato`, `rutaImagenBoleta` " +
                         "FROM `retiros_boleta`"
                 )
-
                 db.execSQL(
                     "CREATE TABLE `codigos_medicamento_new` (" +
                         "`codigoBarrasValor` TEXT NOT NULL, " +
                         "`medicamentoId` INTEGER NOT NULL, " +
                         "`formatoOrdinal` INTEGER, " +
-                        "PRIMARY KEY(`codigoBarrasValor`), " +
-                        "FOREIGN KEY(`medicamentoId`) REFERENCES `medicamentos_new`(`id`) " +
-                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                        "PRIMARY KEY(`codigoBarrasValor`))"
                 )
                 db.execSQL(
                     "INSERT INTO `codigos_medicamento_new` " +
@@ -104,15 +105,48 @@ abstract class AppDatabase : RoomDatabase() {
                         "SELECT `codigoBarrasValor`, `medicamentoId`, `formatoOrdinal` " +
                         "FROM `codigos_medicamento`"
                 )
-
                 db.execSQL("DROP TABLE `retiros_boleta`")
                 db.execSQL("DROP TABLE `codigos_medicamento`")
                 db.execSQL("DROP TABLE `medicamentos`")
-
                 db.execSQL("ALTER TABLE `medicamentos_new` RENAME TO `medicamentos`")
-                db.execSQL("ALTER TABLE `retiros_boleta_new` RENAME TO `retiros_boleta`")
-                db.execSQL("ALTER TABLE `codigos_medicamento_new` RENAME TO `codigos_medicamento`")
-
+                db.execSQL(
+                    "CREATE TABLE `retiros_boleta` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`medicamentoId` INTEGER NOT NULL, " +
+                        "`fechaRetiroMillis` INTEGER NOT NULL, " +
+                        "`proximoRetiroMillis` INTEGER NOT NULL, " +
+                        "`farmaciaNombre` TEXT, " +
+                        "`codigoBarrasValor` TEXT, " +
+                        "`codigoBarrasFormato` INTEGER, " +
+                        "`rutaImagenBoleta` TEXT, " +
+                        "FOREIGN KEY(`medicamentoId`) REFERENCES `medicamentos`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "INSERT INTO `retiros_boleta` " +
+                        "(`id`, `medicamentoId`, `fechaRetiroMillis`, `proximoRetiroMillis`, " +
+                        "`farmaciaNombre`, `codigoBarrasValor`, `codigoBarrasFormato`, `rutaImagenBoleta`) " +
+                        "SELECT `id`, `medicamentoId`, `fechaRetiroMillis`, `proximoRetiroMillis`, " +
+                        "`farmaciaNombre`, `codigoBarrasValor`, `codigoBarrasFormato`, `rutaImagenBoleta` " +
+                        "FROM `retiros_boleta_new`"
+                )
+                db.execSQL("DROP TABLE `retiros_boleta_new`")
+                db.execSQL(
+                    "CREATE TABLE `codigos_medicamento` (" +
+                        "`codigoBarrasValor` TEXT NOT NULL, " +
+                        "`medicamentoId` INTEGER NOT NULL, " +
+                        "`formatoOrdinal` INTEGER, " +
+                        "PRIMARY KEY(`codigoBarrasValor`), " +
+                        "FOREIGN KEY(`medicamentoId`) REFERENCES `medicamentos`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "INSERT INTO `codigos_medicamento` " +
+                        "(`codigoBarrasValor`, `medicamentoId`, `formatoOrdinal`) " +
+                        "SELECT `codigoBarrasValor`, `medicamentoId`, `formatoOrdinal` " +
+                        "FROM `codigos_medicamento_new`"
+                )
+                db.execSQL("DROP TABLE `codigos_medicamento_new`")
                 db.execSQL(
                     "CREATE INDEX `index_retiros_boleta_medicamentoId` " +
                         "ON `retiros_boleta` (`medicamentoId`)"
@@ -128,6 +162,65 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Introduces recetas. Existing retiros are deleted on purpose, per product decision.
+         */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE `recetas` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`fechaEmisionMillis` INTEGER NOT NULL, " +
+                        "`notas` TEXT, " +
+                        "`activa` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE TABLE `receta_medicamento` (" +
+                        "`recetaId` INTEGER NOT NULL, " +
+                        "`medicamentoId` INTEGER NOT NULL, " +
+                        "`orden` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`recetaId`, `medicamentoId`), " +
+                        "FOREIGN KEY(`recetaId`) REFERENCES `recetas`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                        "FOREIGN KEY(`medicamentoId`) REFERENCES `medicamentos`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "CREATE INDEX `index_receta_medicamento_medicamentoId` " +
+                        "ON `receta_medicamento` (`medicamentoId`)"
+                )
+                db.execSQL("DROP TABLE `retiros_boleta`")
+                db.execSQL(
+                    "CREATE TABLE `retiros_boleta` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`recetaId` INTEGER NOT NULL, " +
+                        "`medicamentoId` INTEGER NOT NULL, " +
+                        "`fechaRetiroMillis` INTEGER NOT NULL, " +
+                        "`proximoRetiroMillis` INTEGER NOT NULL, " +
+                        "`farmaciaNombre` TEXT, " +
+                        "`codigoBarrasValor` TEXT, " +
+                        "`codigoBarrasFormato` INTEGER, " +
+                        "`rutaImagenBoleta` TEXT, " +
+                        "FOREIGN KEY(`recetaId`) REFERENCES `recetas`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                        "FOREIGN KEY(`medicamentoId`) REFERENCES `medicamentos`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "CREATE INDEX `index_retiros_boleta_recetaId` " +
+                        "ON `retiros_boleta` (`recetaId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX `index_retiros_boleta_medicamentoId` " +
+                        "ON `retiros_boleta` (`medicamentoId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX `index_retiros_boleta_fechaRetiroMillis` " +
+                        "ON `retiros_boleta` (`fechaRetiroMillis`)"
+                )
+            }
+        }
+
         @Volatile
         private var instance: AppDatabase? = null
 
@@ -136,7 +229,7 @@ abstract class AppDatabase : RoomDatabase() {
                 context.applicationContext,
                 AppDatabase::class.java,
                 "mibotiquin.db"
-            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { instance = it }
         }
     }
 }

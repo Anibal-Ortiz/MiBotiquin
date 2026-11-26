@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -22,15 +21,14 @@ import androidx.navigation.compose.rememberNavController
 import com.inryukan.mibotiquin.MiBotiquinApp
 import com.inryukan.mibotiquin.ui.ajustes.AjustesRespaldoScreen
 import com.inryukan.mibotiquin.ui.caja.CajaModalScreen
-import com.inryukan.mibotiquin.ui.comparador.ComparadorHistorialScreen
 import com.inryukan.mibotiquin.ui.inicio.InicioScreen
-import com.inryukan.mibotiquin.ui.registrar.RegistrarRetiroScreen
+import com.inryukan.mibotiquin.ui.receta.RecetaScreen
 
 const val RUTA_INICIO = "inicio"
-const val RUTA_REGISTRAR = "registrar"
-const val RUTA_COMPARADOR = "comparador"
+const val RUTA_RECETAS = "recetas"
 const val RUTA_AJUSTES = "ajustes"
 const val RUTA_CAJA = "caja/{medicamentoId}"
+const val RUTA_EDITAR_RECETA = "receta/{recetaId}"
 
 private data class Destino(val ruta: String, val etiqueta: String, val icono: androidx.compose.ui.graphics.vector.ImageVector)
 
@@ -42,8 +40,7 @@ fun AppNavigation(app: MiBotiquinApp, startRoute: String = RUTA_INICIO) {
 
     val destinos = listOf(
         Destino(RUTA_INICIO, "Inicio", Icons.Default.Home),
-        Destino(RUTA_REGISTRAR, "Registrar", Icons.Default.Add),
-        Destino(RUTA_COMPARADOR, "Comparador", Icons.AutoMirrored.Filled.List),
+        Destino(RUTA_RECETAS, "Recetas", Icons.Default.Add),
         Destino(RUTA_AJUSTES, "Ajustes", Icons.Default.Settings)
     )
     val mostrarBarra = rutaActual in destinos.map { it.ruta }
@@ -77,16 +74,21 @@ fun AppNavigation(app: MiBotiquinApp, startRoute: String = RUTA_INICIO) {
             composable(RUTA_INICIO) {
                 InicioScreen(
                     app = app,
-                    onRegistrar = { navController.navigate(RUTA_REGISTRAR) },
-                    onComparador = { navController.navigate(RUTA_COMPARADOR) },
-                    onCaja = { id -> navController.navigate("caja/$id") }
+                    onRegistrar = { navController.navigate(RUTA_RECETAS) },
+                    onCaja = { id -> navController.navigate("caja/$id") },
+                    onEditar = { id -> navController.navigate("receta/$id") }
                 )
             }
-            composable(RUTA_REGISTRAR) {
-                RegistrarRetiroScreen(app = app, onVolver = { navController.popBackStack() })
+            composable(RUTA_RECETAS) {
+                RecetaScreen(app = app, onVolver = { navController.popBackStack() })
             }
-            composable(RUTA_COMPARADOR) {
-                ComparadorHistorialScreen(app = app)
+            composable(RUTA_EDITAR_RECETA) { entradaEdicion ->
+                val id = entradaEdicion.arguments?.getString("recetaId")?.toLongOrNull() ?: 0L
+                RecetaScreen(
+                    app = app,
+                    recetaIdEditar = id,
+                    onVolver = { navController.popBackStack() }
+                )
             }
             composable(RUTA_AJUSTES) {
                 AjustesRespaldoScreen(app = app)

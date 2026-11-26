@@ -1,0 +1,3395 @@
+[
+  {
+    "nombre": "Paracetamol",
+    "principioActivo": "Paracetamol",
+    "presentaciones": [
+      "500 mg x 20 comprimidos",
+      "1 g x 20 comprimidos",
+      "100 mg/mL x 20 mL gotas"
+    ]
+  },
+  {
+    "nombre": "Ibuprofeno",
+    "principioActivo": "Ibuprofeno",
+    "presentaciones": [
+      "400 mg x 20 comprimidos",
+      "600 mg x 20 comprimidos",
+      "100 mg/5 mL x 120 mL suspensión"
+    ]
+  },
+  {
+    "nombre": "Losartán",
+    "principioActivo": "Losartán",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Atorvastatina",
+    "principioActivo": "Atorvastatina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos",
+      "80 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metformina",
+    "principioActivo": "Metformina",
+    "presentaciones": [
+      "500 mg x 30 comprimidos",
+      "850 mg x 30 comprimidos",
+      "1000 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Levotiroxina",
+    "principioActivo": "Levotiroxina",
+    "presentaciones": [
+      "50 mcg x 100 comprimidos",
+      "100 mcg x 100 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Omeprazol",
+    "principioActivo": "Omeprazol",
+    "presentaciones": [
+      "20 mg x 30 cápsulas",
+      "40 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Enalapril",
+    "principioActivo": "Enalapril",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amlodipino",
+    "principioActivo": "Amlodipino",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Sertralina",
+    "principioActivo": "Sertralina",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Salbutamol",
+    "principioActivo": "Salbutamol",
+    "presentaciones": [
+      "100 mcg/dosis x 200 dosis",
+      "2,5 mg x 20 ampollas"
+    ]
+  },
+  {
+    "nombre": "Eutirox",
+    "principioActivo": "Levotiroxina",
+    "presentaciones": [
+      "50 mcg x 100 comprimidos",
+      "100 mcg x 100 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clopidogrel",
+    "principioActivo": "Clopidogrel",
+    "presentaciones": [
+      "75 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Rosuvastatina",
+    "principioActivo": "Rosuvastatina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metoprolol",
+    "principioActivo": "Metoprolol",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Glibenclamida",
+    "principioActivo": "Glibenclamida",
+    "presentaciones": [
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Atenolol",
+    "principioActivo": "Atenolol",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ciprofloxacino",
+    "principioActivo": "Ciprofloxacino",
+    "presentaciones": [
+      "500 mg x 20 comprimidos",
+      "250 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amoxicilina",
+    "principioActivo": "Amoxicilina",
+    "presentaciones": [
+      "500 mg x 20 cápsulas",
+      "875 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Azitromicina",
+    "principioActivo": "Azitromicina",
+    "presentaciones": [
+      "500 mg x 6 comprimidos",
+      "250 mg x 6 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Claritromicina",
+    "principioActivo": "Claritromicina",
+    "presentaciones": [
+      "500 mg x 20 comprimidos",
+      "250 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Cefalexina",
+    "principioActivo": "Cefalexina",
+    "presentaciones": [
+      "500 mg x 20 cápsulas",
+      "250 mg x 20 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Cefuroxima",
+    "principioActivo": "Cefuroxima",
+    "presentaciones": [
+      "500 mg x 20 comprimidos",
+      "250 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amoxicilina/Clavulánico",
+    "principioActivo": "Amoxicilina + Ácido clavulánico",
+    "presentaciones": [
+      "875/125 mg x 20 comprimidos",
+      "500/125 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Losartán/Hidroclorotiazida",
+    "principioActivo": "Losartán + Hidroclorotiazida",
+    "presentaciones": [
+      "50/12,5 mg x 30 comprimidos",
+      "100/25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amlodipino/Olmesartán",
+    "principioActivo": "Amlodipino + Olmesartán",
+    "presentaciones": [
+      "10/40 mg x 30 comprimidos",
+      "5/40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Valsartán",
+    "principioActivo": "Valsartán",
+    "presentaciones": [
+      "80 mg x 30 comprimidos",
+      "160 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Telmisartán",
+    "principioActivo": "Telmisartán",
+    "presentaciones": [
+      "40 mg x 30 comprimidos",
+      "80 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Olmesartán",
+    "principioActivo": "Olmesartán",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ramipril",
+    "principioActivo": "Ramipril",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Bisoprolol",
+    "principioActivo": "Bisoprolol",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Carvedilol",
+    "principioActivo": "Carvedilol",
+    "presentaciones": [
+      "6,25 mg x 30 comprimidos",
+      "12,5 mg x 30 comprimidos",
+      "25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Hidroclorotiazida",
+    "principioActivo": "Hidroclorotiazida",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Furosemida",
+    "principioActivo": "Furosemida",
+    "presentaciones": [
+      "40 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Espironolactona",
+    "principioActivo": "Espironolactona",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Digoxina",
+    "principioActivo": "Digoxina",
+    "presentaciones": [
+      "0,25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Acenocumarol",
+    "principioActivo": "Acenocumarol",
+    "presentaciones": [
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Simvastatina",
+    "principioActivo": "Simvastatina",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ezetimiba",
+    "principioActivo": "Ezetimiba",
+    "presentaciones": [
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fenofibrato",
+    "principioActivo": "Fenofibrato",
+    "presentaciones": [
+      "160 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Escitalopram",
+    "principioActivo": "Escitalopram",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Citalopram",
+    "principioActivo": "Citalopram",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fluoxetina",
+    "principioActivo": "Fluoxetina",
+    "presentaciones": [
+      "20 mg x 30 cápsulas",
+      "10 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Paroxetina",
+    "principioActivo": "Paroxetina",
+    "presentaciones": [
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Duloxetina",
+    "principioActivo": "Duloxetina",
+    "presentaciones": [
+      "30 mg x 30 cápsulas",
+      "60 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Venlafaxina",
+    "principioActivo": "Venlafaxina",
+    "presentaciones": [
+      "75 mg x 30 comprimidos",
+      "150 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Mirtazapina",
+    "principioActivo": "Mirtazapina",
+    "presentaciones": [
+      "15 mg x 30 comprimidos",
+      "30 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Bupropión",
+    "principioActivo": "Bupropión",
+    "presentaciones": [
+      "150 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Quetiapina",
+    "principioActivo": "Quetiapina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos",
+      "200 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Risperidona",
+    "principioActivo": "Risperidona",
+    "presentaciones": [
+      "1 mg x 30 comprimidos",
+      "2 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Olanzapina",
+    "principioActivo": "Olanzapina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Aripiprazol",
+    "principioActivo": "Aripiprazol",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos",
+      "15 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Haloperidol",
+    "principioActivo": "Haloperidol",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "1 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clonazepam",
+    "principioActivo": "Clonazepam",
+    "presentaciones": [
+      "0,5 mg x 30 comprimidos",
+      "2 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Alprazolam",
+    "principioActivo": "Alprazolam",
+    "presentaciones": [
+      "0,5 mg x 30 comprimidos",
+      "1 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Diazepam",
+    "principioActivo": "Diazepam",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Lorazepam",
+    "principioActivo": "Lorazepam",
+    "presentaciones": [
+      "1 mg x 30 comprimidos",
+      "2 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Pregabalina",
+    "principioActivo": "Pregabalina",
+    "presentaciones": [
+      "75 mg x 30 cápsulas",
+      "150 mg x 30 cápsulas",
+      "300 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Gabapentina",
+    "principioActivo": "Gabapentina",
+    "presentaciones": [
+      "300 mg x 30 cápsulas",
+      "400 mg x 30 cápsulas",
+      "600 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Carbamazepina",
+    "principioActivo": "Carbamazepina",
+    "presentaciones": [
+      "200 mg x 30 comprimidos",
+      "400 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Lamotrigina",
+    "principioActivo": "Lamotrigina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Levetiracetam",
+    "principioActivo": "Levetiracetam",
+    "presentaciones": [
+      "500 mg x 30 comprimidos",
+      "1000 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fenitoína",
+    "principioActivo": "Fenitoína",
+    "presentaciones": [
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ácido valproico",
+    "principioActivo": "Ácido valproico",
+    "presentaciones": [
+      "200 mg x 30 comprimidos",
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Topiramato",
+    "principioActivo": "Topiramato",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Pramipexol",
+    "principioActivo": "Pramipexol",
+    "presentaciones": [
+      "0,25 mg x 30 comprimidos",
+      "1 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metilfenidato",
+    "principioActivo": "Metilfenidato",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Atomoxetina",
+    "principioActivo": "Atomoxetina",
+    "presentaciones": [
+      "25 mg x 30 cápsulas",
+      "40 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Sildenafil",
+    "principioActivo": "Sildenafil",
+    "presentaciones": [
+      "50 mg x 4 comprimidos",
+      "100 mg x 4 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Tadalafilo",
+    "principioActivo": "Tadalafilo",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "20 mg x 4 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Finasterida",
+    "principioActivo": "Finasterida",
+    "presentaciones": [
+      "1 mg x 30 comprimidos",
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Tamsulosina",
+    "principioActivo": "Tamsulosina",
+    "presentaciones": [
+      "0,4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Solifenacina",
+    "principioActivo": "Solifenacina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Dutasterida",
+    "principioActivo": "Dutasterida",
+    "presentaciones": [
+      "0,5 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Ranitidina",
+    "principioActivo": "Ranitidina",
+    "presentaciones": [
+      "150 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Famotidina",
+    "principioActivo": "Famotidina",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Sucralfato",
+    "principioActivo": "Sucralfato",
+    "presentaciones": [
+      "1 g x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metoclopramida",
+    "principioActivo": "Metoclopramida",
+    "presentaciones": [
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Domperidona",
+    "principioActivo": "Domperidona",
+    "presentaciones": [
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Loperamida",
+    "principioActivo": "Loperamida",
+    "presentaciones": [
+      "2 mg x 20 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Sales de rehidratación oral",
+    "principioActivo": "Sales orales",
+    "presentaciones": [
+      "Sobres x 10",
+      "Sobres x 20"
+    ]
+  },
+  {
+    "nombre": "Ácido ascórbico",
+    "principioActivo": "Vitamina C",
+    "presentaciones": [
+      "1 g x 30 comprimidos efervescentes",
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Vitamina D3",
+    "principioActivo": "Colecalciferol",
+    "presentaciones": [
+      "1000 UI x 30 cápsulas",
+      "400 UI x 100 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Calcio carbonato",
+    "principioActivo": "Calcio",
+    "presentaciones": [
+      "600 mg x 30 comprimidos",
+      "1000 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Sulfato ferroso",
+    "principioActivo": "Hierro",
+    "presentaciones": [
+      "200 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ácido fólico",
+    "principioActivo": "Ácido fólico",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "1 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Vitamina B12",
+    "principioActivo": "Cianocobalamina",
+    "presentaciones": [
+      "1000 mcg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Budesonida/Formoterol",
+    "principioActivo": "Budesonida + Formoterol",
+    "presentaciones": [
+      "160/4,5 mcg x 120 dosis",
+      "80/4,5 mcg x 120 dosis"
+    ]
+  },
+  {
+    "nombre": "Fluticasona/Salmeterol",
+    "principioActivo": "Fluticasona + Salmeterol",
+    "presentaciones": [
+      "125/25 mcg x 120 dosis",
+      "250/25 mcg x 120 dosis"
+    ]
+  },
+  {
+    "nombre": "Tiotropio",
+    "principioActivo": "Tiotropio",
+    "presentaciones": [
+      "18 mcg x 30 cápsulas",
+      "5 mcg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Montelukast",
+    "principioActivo": "Montelukast",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "5 mg x 30 comprimidos masticables"
+    ]
+  },
+  {
+    "nombre": "Loratadina",
+    "principioActivo": "Loratadina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "5 mg/5 mL x 120 mL jarabe"
+    ]
+  },
+  {
+    "nombre": "Desloratadina",
+    "principioActivo": "Desloratadina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "2,5 mg/5 mL x 120 mL jarabe"
+    ]
+  },
+  {
+    "nombre": "Cetirizina",
+    "principioActivo": "Cetirizina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "5 mg/5 mL x 120 mL jarabe"
+    ]
+  },
+  {
+    "nombre": "Fexofenadina",
+    "principioActivo": "Fexofenadina",
+    "presentaciones": [
+      "120 mg x 30 comprimidos",
+      "180 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clorfenamina",
+    "principioActivo": "Clorfenamina",
+    "presentaciones": [
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Prednisona",
+    "principioActivo": "Prednisona",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Dexametasona",
+    "principioActivo": "Dexametasona",
+    "presentaciones": [
+      "4 mg x 30 comprimidos",
+      "0,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Hidrocortisona",
+    "principioActivo": "Hidrocortisona",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metilprednisolona",
+    "principioActivo": "Metilprednisolona",
+    "presentaciones": [
+      "4 mg x 30 comprimidos",
+      "16 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Deflazacort",
+    "principioActivo": "Deflazacort",
+    "presentaciones": [
+      "6 mg x 30 comprimidos",
+      "30 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Naproxeno",
+    "principioActivo": "Naproxeno",
+    "presentaciones": [
+      "275 mg x 20 comprimidos",
+      "550 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Diclofenaco",
+    "principioActivo": "Diclofenaco",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "75 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ketoprofeno",
+    "principioActivo": "Ketoprofeno",
+    "presentaciones": [
+      "50 mg x 30 cápsulas",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Celecoxib",
+    "principioActivo": "Celecoxib",
+    "presentaciones": [
+      "200 mg x 30 cápsulas",
+      "100 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Ácido acetilsalicílico",
+    "principioActivo": "Ácido acetilsalicílico",
+    "presentaciones": [
+      "100 mg x 30 comprimidos",
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metamizol",
+    "principioActivo": "Metamizol",
+    "presentaciones": [
+      "500 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Tramadol",
+    "principioActivo": "Tramadol",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Cozaar",
+    "principioActivo": "Losartán",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Enalapril/Hidroclorotiazida",
+    "principioActivo": "Enalapril + Hidroclorotiazida",
+    "presentaciones": [
+      "10/25 mg x 30 comprimidos",
+      "20/25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Penicilina V",
+    "principioActivo": "Penicilina V",
+    "presentaciones": [
+      "500 mg x 20 comprimidos",
+      "250 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ampicilina",
+    "principioActivo": "Ampicilina",
+    "presentaciones": [
+      "500 mg x 20 cápsulas",
+      "250 mg x 20 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Dicloxacilina",
+    "principioActivo": "Dicloxacilina",
+    "presentaciones": [
+      "500 mg x 20 cápsulas",
+      "250 mg x 20 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Cloxacilina",
+    "principioActivo": "Cloxacilina",
+    "presentaciones": [
+      "500 mg x 20 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Piperacilina/Tazobactam",
+    "principioActivo": "Piperacilina + Tazobactam",
+    "presentaciones": [
+      "4,5 g x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Gentamicina",
+    "principioActivo": "Gentamicina",
+    "presentaciones": [
+      "80 mg x 2 mL ampolla"
+    ]
+  },
+  {
+    "nombre": "Amikacina",
+    "principioActivo": "Amikacina",
+    "presentaciones": [
+      "500 mg x 2 mL ampolla"
+    ]
+  },
+  {
+    "nombre": "Vancomicina",
+    "principioActivo": "Vancomicina",
+    "presentaciones": [
+      "1 g x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Eritromicina",
+    "principioActivo": "Eritromicina",
+    "presentaciones": [
+      "500 mg x 20 comprimidos",
+      "250 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clindamicina",
+    "principioActivo": "Clindamicina",
+    "presentaciones": [
+      "300 mg x 20 cápsulas",
+      "150 mg x 20 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Metronidazol",
+    "principioActivo": "Metronidazol",
+    "presentaciones": [
+      "500 mg x 20 comprimidos",
+      "250 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Tinidazol",
+    "principioActivo": "Tinidazol",
+    "presentaciones": [
+      "500 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Norfloxacino",
+    "principioActivo": "Norfloxacino",
+    "presentaciones": [
+      "400 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Levofloxacino",
+    "principioActivo": "Levofloxacino",
+    "presentaciones": [
+      "500 mg x 20 comprimidos",
+      "750 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Moxifloxacino",
+    "principioActivo": "Moxifloxacino",
+    "presentaciones": [
+      "400 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ofloxacino",
+    "principioActivo": "Ofloxacino",
+    "presentaciones": [
+      "200 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ceftriaxona",
+    "principioActivo": "Ceftriaxona",
+    "presentaciones": [
+      "1 g x 1 frasco",
+      "500 mg x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Ceftazidima",
+    "principioActivo": "Ceftazidima",
+    "presentaciones": [
+      "1 g x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Cefepima",
+    "principioActivo": "Cefepima",
+    "presentaciones": [
+      "1 g x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Cefprozilo",
+    "principioActivo": "Cefprozilo",
+    "presentaciones": [
+      "500 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Cefadroxilo",
+    "principioActivo": "Cefadroxilo",
+    "presentaciones": [
+      "500 mg x 20 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Cefuroxima axetilo",
+    "principioActivo": "Cefuroxima",
+    "presentaciones": [
+      "500 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Imipenem/Cilastatina",
+    "principioActivo": "Imipenem + Cilastatina",
+    "presentaciones": [
+      "500/500 mg x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Meropenem",
+    "principioActivo": "Meropenem",
+    "presentaciones": [
+      "1 g x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Ertapenem",
+    "principioActivo": "Ertapenem",
+    "presentaciones": [
+      "1 g x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Aztreonam",
+    "principioActivo": "Aztreonam",
+    "presentaciones": [
+      "1 g x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Fosfomicina",
+    "principioActivo": "Fosfomicina",
+    "presentaciones": [
+      "3 g x 1 sobre"
+    ]
+  },
+  {
+    "nombre": "Nitrofurantoína",
+    "principioActivo": "Nitrofurantoína",
+    "presentaciones": [
+      "100 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Trimetoprim/Sulfametoxazol",
+    "principioActivo": "Trimetoprim + Sulfametoxazol",
+    "presentaciones": [
+      "800/400 mg x 20 comprimidos",
+      "400/200 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Isoniazida",
+    "principioActivo": "Isoniazida",
+    "presentaciones": [
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Rifampicina",
+    "principioActivo": "Rifampicina",
+    "presentaciones": [
+      "600 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Pirazinamida",
+    "principioActivo": "Pirazinamida",
+    "presentaciones": [
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Etambutol",
+    "principioActivo": "Etambutol",
+    "presentaciones": [
+      "400 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Aciclovir",
+    "principioActivo": "Aciclovir",
+    "presentaciones": [
+      "400 mg x 20 comprimidos",
+      "200 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Valaciclovir",
+    "principioActivo": "Valaciclovir",
+    "presentaciones": [
+      "1 g x 20 comprimidos",
+      "500 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Famciclovir",
+    "principioActivo": "Famciclovir",
+    "presentaciones": [
+      "500 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ganciclovir",
+    "principioActivo": "Ganciclovir",
+    "presentaciones": [
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Oseltamivir",
+    "principioActivo": "Oseltamivir",
+    "presentaciones": [
+      "75 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Zanamivir",
+    "principioActivo": "Zanamivir",
+    "presentaciones": [
+      "5 mg x 20 dosis inhalador"
+    ]
+  },
+  {
+    "nombre": "Miconazol",
+    "principioActivo": "Miconazol",
+    "presentaciones": [
+      "2% crema x 30 g"
+    ]
+  },
+  {
+    "nombre": "Clotrimazol",
+    "principioActivo": "Clotrimazol",
+    "presentaciones": [
+      "1% crema x 30 g",
+      "100 mg x 6 óvulos"
+    ]
+  },
+  {
+    "nombre": "Nistatina",
+    "principioActivo": "Nistatina",
+    "presentaciones": [
+      "100000 UI x 4 óvulos"
+    ]
+  },
+  {
+    "nombre": "Fluconazol",
+    "principioActivo": "Fluconazol",
+    "presentaciones": [
+      "150 mg x 1 comprimido",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Itraconazol",
+    "principioActivo": "Itraconazol",
+    "presentaciones": [
+      "100 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Ketoconazol",
+    "principioActivo": "Ketoconazol",
+    "presentaciones": [
+      "200 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Terbinafina",
+    "principioActivo": "Terbinafina",
+    "presentaciones": [
+      "250 mg x 30 comprimidos",
+      "1% crema x 30 g"
+    ]
+  },
+  {
+    "nombre": "Griseofulvina",
+    "principioActivo": "Griseofulvina",
+    "presentaciones": [
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Caspofungina",
+    "principioActivo": "Caspofungina",
+    "presentaciones": [
+      "70 mg x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Micafungina",
+    "principioActivo": "Micafungina",
+    "presentaciones": [
+      "50 mg x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Aliskiren",
+    "principioActivo": "Aliskiren",
+    "presentaciones": [
+      "150 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clonidina",
+    "principioActivo": "Clonidina",
+    "presentaciones": [
+      "0,15 mg x 30 comprimidos",
+      "0,3 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metildopa",
+    "principioActivo": "Metildopa",
+    "presentaciones": [
+      "250 mg x 30 comprimidos",
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Prazosina",
+    "principioActivo": "Prazosina",
+    "presentaciones": [
+      "1 mg x 30 comprimidos",
+      "2 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Terazosina",
+    "principioActivo": "Terazosina",
+    "presentaciones": [
+      "2 mg x 30 comprimidos",
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Doxazosina",
+    "principioActivo": "Doxazosina",
+    "presentaciones": [
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Hidralazina",
+    "principioActivo": "Hidralazina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Minoxidil",
+    "principioActivo": "Minoxidil",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nifedipino",
+    "principioActivo": "Nifedipino",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Diltiazem",
+    "principioActivo": "Diltiazem",
+    "presentaciones": [
+      "60 mg x 30 comprimidos",
+      "120 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Verapamilo",
+    "principioActivo": "Verapamilo",
+    "presentaciones": [
+      "80 mg x 30 comprimidos",
+      "120 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Felodipino",
+    "principioActivo": "Felodipino",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nimodipino",
+    "principioActivo": "Nimodipino",
+    "presentaciones": [
+      "30 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Isradipino",
+    "principioActivo": "Isradipino",
+    "presentaciones": [
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Lercanidipino",
+    "principioActivo": "Lercanidipino",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Manidipino",
+    "principioActivo": "Manidipino",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Cilnidipino",
+    "principioActivo": "Cilnidipino",
+    "presentaciones": [
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Valsartán/Hidroclorotiazida",
+    "principioActivo": "Valsartán + Hidroclorotiazida",
+    "presentaciones": [
+      "160/25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Telmisartán/Hidroclorotiazida",
+    "principioActivo": "Telmisartán + Hidroclorotiazida",
+    "presentaciones": [
+      "80/25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Olmesartán/Hidroclorotiazida",
+    "principioActivo": "Olmesartán + Hidroclorotiazida",
+    "presentaciones": [
+      "40/25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Irbesartán",
+    "principioActivo": "Irbesartán",
+    "presentaciones": [
+      "150 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Irbesartán/Hidroclorotiazida",
+    "principioActivo": "Irbesartán + Hidroclorotiazida",
+    "presentaciones": [
+      "150/12,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Candesartán",
+    "principioActivo": "Candesartán",
+    "presentaciones": [
+      "8 mg x 30 comprimidos",
+      "16 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Candesartán/Hidroclorotiazida",
+    "principioActivo": "Candesartán + Hidroclorotiazida",
+    "presentaciones": [
+      "16/12,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Eprosartán",
+    "principioActivo": "Eprosartán",
+    "presentaciones": [
+      "600 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Perindopril",
+    "principioActivo": "Perindopril",
+    "presentaciones": [
+      "4 mg x 30 comprimidos",
+      "8 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Perindopril/Indapamida",
+    "principioActivo": "Perindopril + Indapamida",
+    "presentaciones": [
+      "4/1,25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Indapamida",
+    "principioActivo": "Indapamida",
+    "presentaciones": [
+      "2,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Captopril",
+    "principioActivo": "Captopril",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Quinapril",
+    "principioActivo": "Quinapril",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fosinopril",
+    "principioActivo": "Fosinopril",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Trandolapril",
+    "principioActivo": "Trandolapril",
+    "presentaciones": [
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Zofenopril",
+    "principioActivo": "Zofenopril",
+    "presentaciones": [
+      "30 mg x 30 comprimidos",
+      "60 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Acebutolol",
+    "principioActivo": "Acebutolol",
+    "presentaciones": [
+      "400 mg x 30 comprimidos",
+      "200 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Celiprolol",
+    "principioActivo": "Celiprolol",
+    "presentaciones": [
+      "200 mg x 30 comprimidos",
+      "400 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nadolol",
+    "principioActivo": "Nadolol",
+    "presentaciones": [
+      "40 mg x 30 comprimidos",
+      "80 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Pindolol",
+    "principioActivo": "Pindolol",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Propranolol",
+    "principioActivo": "Propranolol",
+    "presentaciones": [
+      "40 mg x 30 comprimidos",
+      "80 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Timolol",
+    "principioActivo": "Timolol",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Labetalol",
+    "principioActivo": "Labetalol",
+    "presentaciones": [
+      "100 mg x 30 comprimidos",
+      "200 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amlodipino/Valsartán",
+    "principioActivo": "Amlodipino + Valsartán",
+    "presentaciones": [
+      "10/160 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amlodipino/Perindopril",
+    "principioActivo": "Amlodipino + Perindopril",
+    "presentaciones": [
+      "5/4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Bisoprolol/Hidroclorotiazida",
+    "principioActivo": "Bisoprolol + Hidroclorotiazida",
+    "presentaciones": [
+      "5/12,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metoprolol/Hidroclorotiazida",
+    "principioActivo": "Metoprolol + Hidroclorotiazida",
+    "presentaciones": [
+      "50/12,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nebivolol",
+    "principioActivo": "Nebivolol",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nebivolol/Valsartán",
+    "principioActivo": "Nebivolol + Valsartán",
+    "presentaciones": [
+      "5/160 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Gliclazida",
+    "principioActivo": "Gliclazida",
+    "presentaciones": [
+      "30 mg x 30 comprimidos",
+      "60 mg x 30 comprimidos",
+      "80 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Glimepirida",
+    "principioActivo": "Glimepirida",
+    "presentaciones": [
+      "1 mg x 30 comprimidos",
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Glipizida",
+    "principioActivo": "Glipizida",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Tolbutamida",
+    "principioActivo": "Tolbutamida",
+    "presentaciones": [
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clorpropamida",
+    "principioActivo": "Clorpropamida",
+    "presentaciones": [
+      "250 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metformina/Glibenclamida",
+    "principioActivo": "Metformina + Glibenclamida",
+    "presentaciones": [
+      "500/5 mg x 30 comprimidos",
+      "850/5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metformina/Sitagliptina",
+    "principioActivo": "Metformina + Sitagliptina",
+    "presentaciones": [
+      "500/50 mg x 30 comprimidos",
+      "1000/50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metformina/Vildagliptina",
+    "principioActivo": "Metformina + Vildagliptina",
+    "presentaciones": [
+      "500/50 mg x 30 comprimidos",
+      "850/50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metformina/Empagliflozina",
+    "principioActivo": "Metformina + Empagliflozina",
+    "presentaciones": [
+      "500/10 mg x 30 comprimidos",
+      "1000/10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metformina/Dapagliflozina",
+    "principioActivo": "Metformina + Dapagliflozina",
+    "presentaciones": [
+      "500/10 mg x 30 comprimidos",
+      "1000/10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Sitagliptina",
+    "principioActivo": "Sitagliptina",
+    "presentaciones": [
+      "100 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Vildagliptina",
+    "principioActivo": "Vildagliptina",
+    "presentaciones": [
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Saxagliptina",
+    "principioActivo": "Saxagliptina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Linagliptina",
+    "principioActivo": "Linagliptina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Alogliptina",
+    "principioActivo": "Alogliptina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Empagliflozina",
+    "principioActivo": "Empagliflozina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Dapagliflozina",
+    "principioActivo": "Dapagliflozina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Canagliflozina",
+    "principioActivo": "Canagliflozina",
+    "presentaciones": [
+      "100 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ertugliflozina",
+    "principioActivo": "Ertugliflozina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "15 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Liraglutida",
+    "principioActivo": "Liraglutida",
+    "presentaciones": [
+      "1,2 mg x 30 dosis",
+      "3 mg x 30 dosis"
+    ]
+  },
+  {
+    "nombre": "Dulaglutida",
+    "principioActivo": "Dulaglutida",
+    "presentaciones": [
+      "1,5 mg x 4 plumas",
+      "0,75 mg x 4 plumas"
+    ]
+  },
+  {
+    "nombre": "Semaglutida",
+    "principioActivo": "Semaglutida",
+    "presentaciones": [
+      "1 mg x 4 dosis",
+      "0,25 mg x 4 dosis"
+    ]
+  },
+  {
+    "nombre": "Exenatida",
+    "principioActivo": "Exenatida",
+    "presentaciones": [
+      "5 mcg x 60 dosis",
+      "10 mcg x 30 dosis"
+    ]
+  },
+  {
+    "nombre": "Insulina glargina",
+    "principioActivo": "Insulina glargina",
+    "presentaciones": [
+      "100 UI/mL x 3 plumas de 3 mL"
+    ]
+  },
+  {
+    "nombre": "Insulina detemir",
+    "principioActivo": "Insulina detemir",
+    "presentaciones": [
+      "100 UI/mL x 3 plumas de 3 mL"
+    ]
+  },
+  {
+    "nombre": "Insulina NPH",
+    "principioActivo": "Insulina NPH",
+    "presentaciones": [
+      "100 UI/mL x 1 frasco de 10 mL"
+    ]
+  },
+  {
+    "nombre": "Insulina regular",
+    "principioActivo": "Insulina regular",
+    "presentaciones": [
+      "100 UI/mL x 1 frasco de 10 mL"
+    ]
+  },
+  {
+    "nombre": "Insulina aspart",
+    "principioActivo": "Insulina aspart",
+    "presentaciones": [
+      "100 UI/mL x 3 plumas de 3 mL"
+    ]
+  },
+  {
+    "nombre": "Insulina lispro",
+    "principioActivo": "Insulina lispro",
+    "presentaciones": [
+      "100 UI/mL x 3 plumas de 3 mL"
+    ]
+  },
+  {
+    "nombre": "Insulina glulisina",
+    "principioActivo": "Insulina glulisina",
+    "presentaciones": [
+      "100 UI/mL x 3 plumas de 3 mL"
+    ]
+  },
+  {
+    "nombre": "Repaglinida",
+    "principioActivo": "Repaglinida",
+    "presentaciones": [
+      "1 mg x 30 comprimidos",
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nateglinida",
+    "principioActivo": "Nateglinida",
+    "presentaciones": [
+      "120 mg x 30 comprimidos",
+      "60 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Miglitol",
+    "principioActivo": "Miglitol",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Acarbosa",
+    "principioActivo": "Acarbosa",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Pioglitazona",
+    "principioActivo": "Pioglitazona",
+    "presentaciones": [
+      "15 mg x 30 comprimidos",
+      "30 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metformina/Glimepirida",
+    "principioActivo": "Metformina + Glimepirida",
+    "presentaciones": [
+      "500/2 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Atorvastatina/Ezetimiba",
+    "principioActivo": "Atorvastatina + Ezetimiba",
+    "presentaciones": [
+      "10/10 mg x 30 comprimidos",
+      "20/10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Rosuvastatina/Ezetimiba",
+    "principioActivo": "Rosuvastatina + Ezetimiba",
+    "presentaciones": [
+      "10/10 mg x 30 comprimidos",
+      "20/10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Simvastatina/Ezetimiba",
+    "principioActivo": "Simvastatina + Ezetimiba",
+    "presentaciones": [
+      "20/10 mg x 30 comprimidos",
+      "40/10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Pitavastatina",
+    "principioActivo": "Pitavastatina",
+    "presentaciones": [
+      "1 mg x 30 comprimidos",
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Pravastatina",
+    "principioActivo": "Pravastatina",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fluvastatina",
+    "principioActivo": "Fluvastatina",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos",
+      "80 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Lovastatina",
+    "principioActivo": "Lovastatina",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Colesevelam",
+    "principioActivo": "Colesevelam",
+    "presentaciones": [
+      "625 mg x 60 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Niacina",
+    "principioActivo": "Niacina",
+    "presentaciones": [
+      "500 mg x 30 comprimidos",
+      "1000 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Omega 3",
+    "principioActivo": "Omega 3",
+    "presentaciones": [
+      "1 g x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Ticagrelor",
+    "principioActivo": "Ticagrelor",
+    "presentaciones": [
+      "90 mg x 60 comprimidos",
+      "60 mg x 60 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Prasugrel",
+    "principioActivo": "Prasugrel",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Dipiridamol",
+    "principioActivo": "Dipiridamol",
+    "presentaciones": [
+      "75 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Warfarina",
+    "principioActivo": "Warfarina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "2,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Rivaroxabán",
+    "principioActivo": "Rivaroxabán",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos",
+      "15 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Apixabán",
+    "principioActivo": "Apixabán",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "2,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Dabigatrán",
+    "principioActivo": "Dabigatrán",
+    "presentaciones": [
+      "150 mg x 30 cápsulas",
+      "110 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Edoxabán",
+    "principioActivo": "Edoxabán",
+    "presentaciones": [
+      "60 mg x 30 comprimidos",
+      "30 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Enoxaparina",
+    "principioActivo": "Enoxaparina",
+    "presentaciones": [
+      "40 mg x 1 jeringa",
+      "60 mg x 1 jeringa",
+      "80 mg x 1 jeringa"
+    ]
+  },
+  {
+    "nombre": "Dalteparina",
+    "principioActivo": "Dalteparina",
+    "presentaciones": [
+      "5000 UI x 1 jeringa",
+      "10000 UI x 1 jeringa"
+    ]
+  },
+  {
+    "nombre": "Nadroparina",
+    "principioActivo": "Nadroparina",
+    "presentaciones": [
+      "2850 UI x 1 jeringa",
+      "5700 UI x 1 jeringa"
+    ]
+  },
+  {
+    "nombre": "Tinzaparina",
+    "principioActivo": "Tinzaparina",
+    "presentaciones": [
+      "4000 UI x 1 jeringa"
+    ]
+  },
+  {
+    "nombre": "Heparina sódica",
+    "principioActivo": "Heparina sódica",
+    "presentaciones": [
+      "5000 UI/mL x 1 frasco de 5 mL"
+    ]
+  },
+  {
+    "nombre": "Protamina",
+    "principioActivo": "Protamina",
+    "presentaciones": [
+      "50 mg x 1 frasco"
+    ]
+  },
+  {
+    "nombre": "Ácido tranexámico",
+    "principioActivo": "Ácido tranexámico",
+    "presentaciones": [
+      "500 mg x 30 comprimidos",
+      "250 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fluvoxamina",
+    "principioActivo": "Fluvoxamina",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clomipramina",
+    "principioActivo": "Clomipramina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Imipramina",
+    "principioActivo": "Imipramina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amitriptilina",
+    "principioActivo": "Amitriptilina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nortriptilina",
+    "principioActivo": "Nortriptilina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Doxepina",
+    "principioActivo": "Doxepina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Trimipramina",
+    "principioActivo": "Trimipramina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Maprotilina",
+    "principioActivo": "Maprotilina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Mianserina",
+    "principioActivo": "Mianserina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "30 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Trazodona",
+    "principioActivo": "Trazodona",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Reboxetina",
+    "principioActivo": "Reboxetina",
+    "presentaciones": [
+      "4 mg x 30 comprimidos",
+      "8 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Vortioxetina",
+    "principioActivo": "Vortioxetina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Agomelatina",
+    "principioActivo": "Agomelatina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Zolpidem",
+    "principioActivo": "Zolpidem",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Zaleplon",
+    "principioActivo": "Zaleplon",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clorazepato",
+    "principioActivo": "Clorazepato",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Oxazepam",
+    "principioActivo": "Oxazepam",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "15 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Hidroxizina",
+    "principioActivo": "Hidroxizina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Prometazina",
+    "principioActivo": "Prometazina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Levomepromazina",
+    "principioActivo": "Levomepromazina",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Clorpromazina",
+    "principioActivo": "Clorpromazina",
+    "presentaciones": [
+      "100 mg x 30 comprimidos",
+      "25 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Perfenazina",
+    "principioActivo": "Perfenazina",
+    "presentaciones": [
+      "8 mg x 30 comprimidos",
+      "16 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Trifluoperazina",
+    "principioActivo": "Trifluoperazina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Pimozida",
+    "principioActivo": "Pimozida",
+    "presentaciones": [
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Sulpirida",
+    "principioActivo": "Sulpirida",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "200 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amisulprida",
+    "principioActivo": "Amisulprida",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "400 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Paliperidona",
+    "principioActivo": "Paliperidona",
+    "presentaciones": [
+      "3 mg x 30 comprimidos",
+      "6 mg x 30 comprimidos",
+      "9 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ziprasidona",
+    "principioActivo": "Ziprasidona",
+    "presentaciones": [
+      "40 mg x 30 cápsulas",
+      "80 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Lurasidona",
+    "principioActivo": "Lurasidona",
+    "presentaciones": [
+      "40 mg x 30 comprimidos",
+      "80 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Asenapina",
+    "principioActivo": "Asenapina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos sublinguales",
+      "10 mg x 30 comprimidos sublinguales"
+    ]
+  },
+  {
+    "nombre": "Cariprazina",
+    "principioActivo": "Cariprazina",
+    "presentaciones": [
+      "1,5 mg x 30 cápsulas",
+      "3 mg x 30 cápsulas",
+      "6 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Brexpiprazol",
+    "principioActivo": "Brexpiprazol",
+    "presentaciones": [
+      "1 mg x 30 comprimidos",
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Litio",
+    "principioActivo": "Carbonato de litio",
+    "presentaciones": [
+      "300 mg x 30 comprimidos",
+      "450 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Oxcarbazepina",
+    "principioActivo": "Oxcarbazepina",
+    "presentaciones": [
+      "300 mg x 30 comprimidos",
+      "600 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Eslicarbazepina",
+    "principioActivo": "Eslicarbazepina",
+    "presentaciones": [
+      "400 mg x 30 comprimidos",
+      "800 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Vigabatrina",
+    "principioActivo": "Vigabatrina",
+    "presentaciones": [
+      "500 mg x 30 comprimidos",
+      "1000 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Tiagabina",
+    "principioActivo": "Tiagabina",
+    "presentaciones": [
+      "4 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Zonisamida",
+    "principioActivo": "Zonisamida",
+    "presentaciones": [
+      "100 mg x 30 cápsulas",
+      "200 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Lacosamida",
+    "principioActivo": "Lacosamida",
+    "presentaciones": [
+      "100 mg x 30 comprimidos",
+      "200 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Perampanel",
+    "principioActivo": "Perampanel",
+    "presentaciones": [
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos",
+      "6 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Brivaracetam",
+    "principioActivo": "Brivaracetam",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fenobarbital",
+    "principioActivo": "Fenobarbital",
+    "presentaciones": [
+      "100 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Primidona",
+    "principioActivo": "Primidona",
+    "presentaciones": [
+      "250 mg x 30 comprimidos",
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Etosuximida",
+    "principioActivo": "Etosuximida",
+    "presentaciones": [
+      "250 mg x 30 cápsulas",
+      "500 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Aminofilina",
+    "principioActivo": "Aminofilina",
+    "presentaciones": [
+      "200 mg x 30 comprimidos",
+      "400 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Teofilina",
+    "principioActivo": "Teofilina",
+    "presentaciones": [
+      "200 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ipratropio",
+    "principioActivo": "Ipratropio",
+    "presentaciones": [
+      "20 mcg x 200 dosis"
+    ]
+  },
+  {
+    "nombre": "Salmeterol",
+    "principioActivo": "Salmeterol",
+    "presentaciones": [
+      "50 mcg x 60 dosis"
+    ]
+  },
+  {
+    "nombre": "Formoterol",
+    "principioActivo": "Formoterol",
+    "presentaciones": [
+      "12 mcg x 60 dosis"
+    ]
+  },
+  {
+    "nombre": "Budesonida",
+    "principioActivo": "Budesonida",
+    "presentaciones": [
+      "200 mcg x 200 dosis",
+      "400 mcg x 200 dosis"
+    ]
+  },
+  {
+    "nombre": "Fluticasona",
+    "principioActivo": "Fluticasona",
+    "presentaciones": [
+      "50 mcg x 120 dosis",
+      "250 mcg x 120 dosis"
+    ]
+  },
+  {
+    "nombre": "Mometasona",
+    "principioActivo": "Mometasona",
+    "presentaciones": [
+      "50 mcg x 120 dosis",
+      "200 mcg x 120 dosis"
+    ]
+  },
+  {
+    "nombre": "Beclometasona",
+    "principioActivo": "Beclometasona",
+    "presentaciones": [
+      "100 mcg x 200 dosis",
+      "250 mcg x 200 dosis"
+    ]
+  },
+  {
+    "nombre": "Ciclesonida",
+    "principioActivo": "Ciclesonida",
+    "presentaciones": [
+      "80 mcg x 120 dosis",
+      "160 mcg x 120 dosis"
+    ]
+  },
+  {
+    "nombre": "Aclidinio",
+    "principioActivo": "Aclidinio",
+    "presentaciones": [
+      "400 mcg x 60 dosis"
+    ]
+  },
+  {
+    "nombre": "Umeclidinio",
+    "principioActivo": "Umeclidinio",
+    "presentaciones": [
+      "55 mcg x 30 dosis"
+    ]
+  },
+  {
+    "nombre": "Glicopirronio",
+    "principioActivo": "Glicopirronio",
+    "presentaciones": [
+      "44 mcg x 30 dosis"
+    ]
+  },
+  {
+    "nombre": "Indacaterol",
+    "principioActivo": "Indacaterol",
+    "presentaciones": [
+      "150 mcg x 30 dosis"
+    ]
+  },
+  {
+    "nombre": "Olodaterol",
+    "principioActivo": "Olodaterol",
+    "presentaciones": [
+      "5 mcg x 30 dosis"
+    ]
+  },
+  {
+    "nombre": "Terbutalina",
+    "principioActivo": "Terbutalina",
+    "presentaciones": [
+      "2,5 mg x 20 comprimidos",
+      "0,5 mg/2 mL x 20 ampollas"
+    ]
+  },
+  {
+    "nombre": "Fenoterol",
+    "principioActivo": "Fenoterol",
+    "presentaciones": [
+      "100 mcg x 200 dosis"
+    ]
+  },
+  {
+    "nombre": "Acetilcisteína",
+    "principioActivo": "Acetilcisteína",
+    "presentaciones": [
+      "200 mg x 20 sobres",
+      "600 mg x 10 sobres"
+    ]
+  },
+  {
+    "nombre": "Ambroxol",
+    "principioActivo": "Ambroxol",
+    "presentaciones": [
+      "30 mg x 20 comprimidos",
+      "15 mg/5 mL x 120 mL"
+    ]
+  },
+  {
+    "nombre": "Bromhexina",
+    "principioActivo": "Bromhexina",
+    "presentaciones": [
+      "8 mg x 20 comprimidos",
+      "4 mg/5 mL x 120 mL"
+    ]
+  },
+  {
+    "nombre": "Dextrometorfano",
+    "principioActivo": "Dextrometorfano",
+    "presentaciones": [
+      "15 mg x 20 comprimidos",
+      "5 mg/5 mL x 120 mL"
+    ]
+  },
+  {
+    "nombre": "Esomeprazol",
+    "principioActivo": "Esomeprazol",
+    "presentaciones": [
+      "20 mg x 30 cápsulas",
+      "40 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Pantoprazol",
+    "principioActivo": "Pantoprazol",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Rabeprazol",
+    "principioActivo": "Rabeprazol",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Lansoprazol",
+    "principioActivo": "Lansoprazol",
+    "presentaciones": [
+      "15 mg x 30 cápsulas",
+      "30 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Dexlansoprazol",
+    "principioActivo": "Dexlansoprazol",
+    "presentaciones": [
+      "30 mg x 30 cápsulas",
+      "60 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Ilaprazol",
+    "principioActivo": "Ilaprazol",
+    "presentaciones": [
+      "15 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nizatidina",
+    "principioActivo": "Nizatidina",
+    "presentaciones": [
+      "150 mg x 30 cápsulas",
+      "300 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Cimetidina",
+    "principioActivo": "Cimetidina",
+    "presentaciones": [
+      "200 mg x 30 comprimidos",
+      "400 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Misoprostol",
+    "principioActivo": "Misoprostol",
+    "presentaciones": [
+      "200 mcg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Simeticona",
+    "principioActivo": "Simeticona",
+    "presentaciones": [
+      "40 mg x 30 comprimidos",
+      "125 mg/5 mL x 20 mL gotas"
+    ]
+  },
+  {
+    "nombre": "Dimeticona",
+    "principioActivo": "Dimeticona",
+    "presentaciones": [
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Prucaloprida",
+    "principioActivo": "Prucaloprida",
+    "presentaciones": [
+      "2 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Racecadotrila",
+    "principioActivo": "Racecadotrila",
+    "presentaciones": [
+      "100 mg x 20 cápsulas",
+      "30 mg x 20 sobres"
+    ]
+  },
+  {
+    "nombre": "Lactulosa",
+    "principioActivo": "Lactulosa",
+    "presentaciones": [
+      "10 g/15 mL x 500 mL"
+    ]
+  },
+  {
+    "nombre": "Senósidos",
+    "principioActivo": "Senósidos",
+    "presentaciones": [
+      "12 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Bisacodilo",
+    "principioActivo": "Bisacodilo",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 supositorios"
+    ]
+  },
+  {
+    "nombre": "Mesalazina",
+    "principioActivo": "Mesalazina",
+    "presentaciones": [
+      "500 mg x 30 comprimidos",
+      "1 g x 30 sobres"
+    ]
+  },
+  {
+    "nombre": "Sulfasalazina",
+    "principioActivo": "Sulfasalazina",
+    "presentaciones": [
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Amiodarona",
+    "principioActivo": "Amiodarona",
+    "presentaciones": [
+      "200 mg x 30 comprimidos",
+      "150 mg x 6 ampollas"
+    ]
+  },
+  {
+    "nombre": "Sotalol",
+    "principioActivo": "Sotalol",
+    "presentaciones": [
+      "80 mg x 30 comprimidos",
+      "160 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Propafenona",
+    "principioActivo": "Propafenona",
+    "presentaciones": [
+      "150 mg x 30 comprimidos",
+      "300 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Flecainida",
+    "principioActivo": "Flecainida",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Mexiletina",
+    "principioActivo": "Mexiletina",
+    "presentaciones": [
+      "200 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Disopiramida",
+    "principioActivo": "Disopiramida",
+    "presentaciones": [
+      "100 mg x 30 comprimidos",
+      "200 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ivabradina",
+    "principioActivo": "Ivabradina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "7,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Trimetazidina",
+    "principioActivo": "Trimetazidina",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "35 mg x 60 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ranolazina",
+    "principioActivo": "Ranolazina",
+    "presentaciones": [
+      "500 mg x 60 comprimidos",
+      "1000 mg x 60 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nicorandil",
+    "principioActivo": "Nicorandil",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Isosorbida",
+    "principioActivo": "Isosorbida",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "20 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Mononitrato de isosorbida",
+    "principioActivo": "Mononitrato de isosorbida",
+    "presentaciones": [
+      "20 mg x 30 comprimidos",
+      "40 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Dinitrato de isosorbida",
+    "principioActivo": "Dinitrato de isosorbida",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Nitroglicerina",
+    "principioActivo": "Nitroglicerina",
+    "presentaciones": [
+      "0,5 mg x 30 comprimidos sublinguales"
+    ]
+  },
+  {
+    "nombre": "Midodrina",
+    "principioActivo": "Midodrina",
+    "presentaciones": [
+      "2,5 mg x 30 comprimidos",
+      "5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fludrocortisona",
+    "principioActivo": "Fludrocortisona",
+    "presentaciones": [
+      "0,1 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Triamcinolona",
+    "principioActivo": "Triamcinolona",
+    "presentaciones": [
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Betametasona",
+    "principioActivo": "Betametasona",
+    "presentaciones": [
+      "0,5 mg x 30 comprimidos",
+      "4 mg/mL x 1 ampolla"
+    ]
+  },
+  {
+    "nombre": "Liotironina",
+    "principioActivo": "Liotironina",
+    "presentaciones": [
+      "25 mcg x 100 comprimidos",
+      "50 mcg x 100 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Propiltiouracilo",
+    "principioActivo": "Propiltiouracilo",
+    "presentaciones": [
+      "50 mg x 30 comprimidos",
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Metimazol",
+    "principioActivo": "Metimazol",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Calcitriol",
+    "principioActivo": "Calcitriol",
+    "presentaciones": [
+      "0,25 mcg x 30 cápsulas",
+      "0,5 mcg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Cinacalcet",
+    "principioActivo": "Cinacalcet",
+    "presentaciones": [
+      "30 mg x 30 comprimidos",
+      "60 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Óxido de magnesio",
+    "principioActivo": "Magnesio",
+    "presentaciones": [
+      "400 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Zinc",
+    "principioActivo": "Zinc",
+    "presentaciones": [
+      "30 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Complejo B",
+    "principioActivo": "Complejo B",
+    "presentaciones": [
+      "30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Vitamina B6",
+    "principioActivo": "Piridoxina",
+    "presentaciones": [
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Vitamina B1",
+    "principioActivo": "Tiamina",
+    "presentaciones": [
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ácido pantoténico",
+    "principioActivo": "Ácido pantoténico",
+    "presentaciones": [
+      "100 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Biotina",
+    "principioActivo": "Biotina",
+    "presentaciones": [
+      "30 mcg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Silodosina",
+    "principioActivo": "Silodosina",
+    "presentaciones": [
+      "8 mg x 30 cápsulas",
+      "4 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Alfuzosina",
+    "principioActivo": "Alfuzosina",
+    "presentaciones": [
+      "10 mg x 30 comprimidos",
+      "2,5 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Vardenafilo",
+    "principioActivo": "Vardenafilo",
+    "presentaciones": [
+      "10 mg x 4 comprimidos",
+      "20 mg x 4 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Avanafilo",
+    "principioActivo": "Avanafilo",
+    "presentaciones": [
+      "50 mg x 4 comprimidos",
+      "100 mg x 4 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Tolterodina",
+    "principioActivo": "Tolterodina",
+    "presentaciones": [
+      "2 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Darifenacina",
+    "principioActivo": "Darifenacina",
+    "presentaciones": [
+      "7,5 mg x 30 comprimidos",
+      "15 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Fesoterodina",
+    "principioActivo": "Fesoterodina",
+    "presentaciones": [
+      "4 mg x 30 comprimidos",
+      "8 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Oxibutinina",
+    "principioActivo": "Oxibutinina",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Mirabegron",
+    "principioActivo": "Mirabegron",
+    "presentaciones": [
+      "25 mg x 30 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Desmopresina",
+    "principioActivo": "Desmopresina",
+    "presentaciones": [
+      "0,1 mg x 30 comprimidos",
+      "0,2 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Hidrocortisona crema",
+    "principioActivo": "Hidrocortisona",
+    "presentaciones": [
+      "1% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Betametasona crema",
+    "principioActivo": "Betametasona",
+    "presentaciones": [
+      "0,05% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Triamcinolona crema",
+    "principioActivo": "Triamcinolona",
+    "presentaciones": [
+      "0,1% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Mupirocina",
+    "principioActivo": "Mupirocina",
+    "presentaciones": [
+      "2% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Ácido fusídico",
+    "principioActivo": "Ácido fusídico",
+    "presentaciones": [
+      "2% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Clindamicina gel",
+    "principioActivo": "Clindamicina",
+    "presentaciones": [
+      "1% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Peróxido de benzoilo",
+    "principioActivo": "Peróxido de benzoilo",
+    "presentaciones": [
+      "5% x 40 g",
+      "10% x 40 g"
+    ]
+  },
+  {
+    "nombre": "Tretinoína",
+    "principioActivo": "Tretinoína",
+    "presentaciones": [
+      "0,05% x 30 g",
+      "0,025% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Isotretinoína",
+    "principioActivo": "Isotretinoína",
+    "presentaciones": [
+      "20 mg x 30 cápsulas",
+      "10 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Adapaleno",
+    "principioActivo": "Adapaleno",
+    "presentaciones": [
+      "0,1% x 30 g",
+      "0,3% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Ácido azelaico",
+    "principioActivo": "Ácido azelaico",
+    "presentaciones": [
+      "20% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Permetrina",
+    "principioActivo": "Permetrina",
+    "presentaciones": [
+      "5% x 60 mL"
+    ]
+  },
+  {
+    "nombre": "Ketoconazol champú",
+    "principioActivo": "Ketoconazol",
+    "presentaciones": [
+      "2% x 120 mL"
+    ]
+  },
+  {
+    "nombre": "Sulfuro de selenio",
+    "principioActivo": "Sulfuro de selenio",
+    "presentaciones": [
+      "2,5% x 120 mL"
+    ]
+  },
+  {
+    "nombre": "Minoxidil tópico",
+    "principioActivo": "Minoxidil",
+    "presentaciones": [
+      "5% x 60 mL",
+      "2% x 60 mL"
+    ]
+  },
+  {
+    "nombre": "Capsaicina",
+    "principioActivo": "Capsaicina",
+    "presentaciones": [
+      "0,025% x 30 g"
+    ]
+  },
+  {
+    "nombre": "Diclofenaco gel",
+    "principioActivo": "Diclofenaco",
+    "presentaciones": [
+      "1% x 50 g"
+    ]
+  },
+  {
+    "nombre": "Ketoprofeno gel",
+    "principioActivo": "Ketoprofeno",
+    "presentaciones": [
+      "2,5% x 50 g"
+    ]
+  },
+  {
+    "nombre": "Ibuprofeno gel",
+    "principioActivo": "Ibuprofeno",
+    "presentaciones": [
+      "5% x 50 g"
+    ]
+  },
+  {
+    "nombre": "Timolol gotas",
+    "principioActivo": "Timolol",
+    "presentaciones": [
+      "0,5% x 5 mL",
+      "0,25% x 5 mL"
+    ]
+  },
+  {
+    "nombre": "Latanoprost",
+    "principioActivo": "Latanoprost",
+    "presentaciones": [
+      "0,005% x 3 mL"
+    ]
+  },
+  {
+    "nombre": "Bimatoprost",
+    "principioActivo": "Bimatoprost",
+    "presentaciones": [
+      "0,01% x 3 mL"
+    ]
+  },
+  {
+    "nombre": "Travoprost",
+    "principioActivo": "Travoprost",
+    "presentaciones": [
+      "0,004% x 3 mL"
+    ]
+  },
+  {
+    "nombre": "Tafluprost",
+    "principioActivo": "Tafluprost",
+    "presentaciones": [
+      "0,0015% x 3 mL"
+    ]
+  },
+  {
+    "nombre": "Brimonidina",
+    "principioActivo": "Brimonidina",
+    "presentaciones": [
+      "0,2% x 5 mL",
+      "0,1% x 5 mL"
+    ]
+  },
+  {
+    "nombre": "Dorzolamida",
+    "principioActivo": "Dorzolamida",
+    "presentaciones": [
+      "2% x 5 mL"
+    ]
+  },
+  {
+    "nombre": "Brinzolamida",
+    "principioActivo": "Brinzolamida",
+    "presentaciones": [
+      "1% x 5 mL"
+    ]
+  },
+  {
+    "nombre": "Acetazolamida",
+    "principioActivo": "Acetazolamida",
+    "presentaciones": [
+      "250 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Manitol",
+    "principioActivo": "Manitol",
+    "presentaciones": [
+      "20% x 500 mL frasco"
+    ]
+  },
+  {
+    "nombre": "Lágrimas artificiales",
+    "principioActivo": "Hipromelosa",
+    "presentaciones": [
+      "0,5% x 15 mL",
+      "1,4% x 15 mL"
+    ]
+  },
+  {
+    "nombre": "Fenilefrina gotas",
+    "principioActivo": "Fenilefrina",
+    "presentaciones": [
+      "0,5% x 15 mL"
+    ]
+  },
+  {
+    "nombre": "Oximetazolina",
+    "principioActivo": "Oximetazolina",
+    "presentaciones": [
+      "0,05% x 15 mL"
+    ]
+  },
+  {
+    "nombre": "Ipratropio nasal",
+    "principioActivo": "Ipratropio",
+    "presentaciones": [
+      "0,05% x 10 mL"
+    ]
+  },
+  {
+    "nombre": "Mometasona nasal",
+    "principioActivo": "Mometasona",
+    "presentaciones": [
+      "50 mcg x 120 dosis"
+    ]
+  },
+  {
+    "nombre": "Fluticasona nasal",
+    "principioActivo": "Fluticasona",
+    "presentaciones": [
+      "50 mcg x 120 dosis"
+    ]
+  },
+  {
+    "nombre": "Alendronato",
+    "principioActivo": "Alendronato",
+    "presentaciones": [
+      "70 mg x 4 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Risedronato",
+    "principioActivo": "Risedronato",
+    "presentaciones": [
+      "35 mg x 4 comprimidos",
+      "150 mg x 12 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ibandronato",
+    "principioActivo": "Ibandronato",
+    "presentaciones": [
+      "150 mg x 3 comprimidos",
+      "50 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Denosumab",
+    "principioActivo": "Denosumab",
+    "presentaciones": [
+      "60 mg x 1 jeringa"
+    ]
+  },
+  {
+    "nombre": "Teriparatida",
+    "principioActivo": "Teriparatida",
+    "presentaciones": [
+      "20 mcg x 28 dosis"
+    ]
+  },
+  {
+    "nombre": "Glucosamina",
+    "principioActivo": "Glucosamina",
+    "presentaciones": [
+      "1500 mg x 30 sobres",
+      "500 mg x 60 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Condroitina",
+    "principioActivo": "Condroitina",
+    "presentaciones": [
+      "800 mg x 30 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Paracetamol/Cafeína",
+    "principioActivo": "Paracetamol + Cafeína",
+    "presentaciones": [
+      "500/65 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ácido mefenámico",
+    "principioActivo": "Ácido mefenámico",
+    "presentaciones": [
+      "500 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Ketorolaco",
+    "principioActivo": "Ketorolaco",
+    "presentaciones": [
+      "10 mg x 20 comprimidos",
+      "30 mg x 10 ampollas"
+    ]
+  },
+  {
+    "nombre": "Piroxicam",
+    "principioActivo": "Piroxicam",
+    "presentaciones": [
+      "20 mg x 20 cápsulas",
+      "10 mg x 20 cápsulas"
+    ]
+  },
+  {
+    "nombre": "Tenoxicam",
+    "principioActivo": "Tenoxicam",
+    "presentaciones": [
+      "20 mg x 20 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Lornoxicam",
+    "principioActivo": "Lornoxicam",
+    "presentaciones": [
+      "8 mg x 30 comprimidos",
+      "4 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Meloxicam",
+    "principioActivo": "Meloxicam",
+    "presentaciones": [
+      "7,5 mg x 30 comprimidos",
+      "15 mg x 30 comprimidos"
+    ]
+  },
+  {
+    "nombre": "Etoricoxib",
+    "principioActivo": "Etoricoxib",
+    "presentaciones": [
+      "60 mg x 30 comprimidos",
+      "90 mg x 30 comprimidos",
+      "120 mg x 30 comprimidos"
+    ]
+  }
+]
