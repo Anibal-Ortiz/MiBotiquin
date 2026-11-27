@@ -12,6 +12,13 @@ Aplicación Android 100% Kotlin + Jetpack Compose (Material 3), MVVM + Repositor
 - Respaldo/importación ZIP (base de datos + fotos) mediante SAF.
 - AdMob solo con IDs de prueba oficiales de Google y toggle Pro (sin anuncios) en DataStore.
 
+## Origen del diccionario de autocompletado
+`assets/diccionario_predictor.json` se armó de forma **puntual y única** con:
+- nombres y presentaciones escritos para esta app, y
+- datos fácticos (denominación de productos, principio activo y dosis) de los conjuntos públicos del **Instituto de Salud Pública de Chile** en `datos.gob.cl` (licencia **CC BY-NC 2.0**), transformados a nuestro esquema. No se redistribuye la base original ni se consulta en tiempo de ejecución.
+
+No se incorporaron datos de Cenabast: su listado se publica dentro de un reporte Power BI sin CSV ni API de acceso.
+
 ## Compilación
 Requiere JDK 17, Android SDK con plataforma `android-37.0` y Build-Tools `36.0.0`/`37.0.0`.
 

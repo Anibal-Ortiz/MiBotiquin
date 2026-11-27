@@ -2,6 +2,8 @@ package com.inryukan.mibotiquin.data.predictor
 
 import android.content.Context
 import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
+import com.inryukan.mibotiquin.domain.DetectorMedicamentosTexto
+import com.inryukan.mibotiquin.domain.EntradaDiccionarioTexto
 import com.inryukan.mibotiquin.domain.NormalizadorTexto
 import org.json.JSONArray
 
@@ -19,7 +21,7 @@ data class SugerenciaPredictor(
 class MedicamentoPredictorRepository(context: Context) {
 
     private val aplicacion = context.applicationContext
-    private val diccionario: List<EntradaDiccionario> by lazy { cargarDiccionario() }
+    private val diccionario: List<EntradaDiccionarioTexto> by lazy { cargarDiccionario() }
 
     fun buscar(query: String, guardados: List<MedicamentoEntity>): List<SugerenciaPredictor> {
         val consulta = NormalizadorTexto.normalizar(query.trim())
@@ -57,77 +59,38 @@ class MedicamentoPredictorRepository(context: Context) {
     }
 
     /** All distinct dictionary medicines mentioned in OCR text (one per detected line). */
-    fun sugerirVariosDesdeTexto(texto: String): List<SugerenciaPredictor> {
-        val encontrados = linkedMapOf<String, SugerenciaPredictor>()
-        texto.lines()
-            .map { it.trim() }
-            .filter { it.length >= 6 }
-            .forEach { linea ->
-                val normalizada = NormalizadorTexto.normalizar(linea)
-                diccionario.forEach { entrada ->
-                    val nombre = NormalizadorTexto.normalizar(entrada.nombre)
-                    val principio = NormalizadorTexto.normalizar(entrada.principioActivo)
-                    val coincide = (nombre.length >= 4 && normalizada.contains(nombre)) ||
-                        (principio.length >= 5 && normalizada.contains(principio))
-                    val clave = NormalizadorTexto.normalizar(entrada.nombre)
-                    if (coincide && !encontrados.containsKey(clave)) {
-                        val dosis = NormalizadorTexto.extraerDosis(linea)
-                        val presentacion = NormalizadorTexto.extraerPresentacion(linea)
-                        val presentacionFinal = listOfNotNull(dosis, presentacion).joinToString(" · ")
-                            .ifBlank { entrada.presentaciones.firstOrNull().orEmpty() }
-                        encontrados[clave] = SugerenciaPredictor(
-                            nombre = entrada.nombre,
-                            principioActivo = entrada.principioActivo,
-                            presentacion = presentacionFinal,
-                            desdeRoom = false
-                        )
-                    }
-                }
-            }
-        return encontrados.values.take(MAX_SUGERENCIAS)
-    }
+    fun sugerirVariosDesdeTexto(texto: String): List<SugerenciaPredictor> =
+        DetectorMedicamentosTexto.detectar(texto, diccionario, MAX_SUGERENCIAS).map { detectado ->
+            SugerenciaPredictor(
+                nombre = detectado.nombre,
+                principioActivo = detectado.principioActivo,
+                presentacion = detectado.presentacion,
+                desdeRoom = false
+            )
+        }
 
     /** Best dictionary match for OCR text, used by the boleta analyzer. */
-    fun sugerirDesdeTexto(texto: String): SugerenciaPredictor? {
-        val normalizado = NormalizadorTexto.normalizar(texto)
-        val coincidencia = diccionario.firstOrNull { entrada ->
-            val nombre = NormalizadorTexto.normalizar(entrada.nombre)
-            val principio = NormalizadorTexto.normalizar(entrada.principioActivo)
-            (nombre.length >= 5 && normalizado.contains(nombre)) ||
-                (principio.length >= 5 && normalizado.contains(principio))
-        } ?: return null
-        return SugerenciaPredictor(
-            nombre = coincidencia.nombre,
-            principioActivo = coincidencia.principioActivo,
-            presentacion = coincidencia.presentaciones.firstOrNull().orEmpty(),
-            desdeRoom = false
-        )
-    }
+    fun sugerirDesdeTexto(texto: String): SugerenciaPredictor? =
+        sugerirVariosDesdeTexto(texto).firstOrNull()
 
     private fun principioDe(nombre: String): String =
         diccionario.firstOrNull {
             NormalizadorTexto.normalizar(it.nombre) == NormalizadorTexto.normalizar(nombre)
         }?.principioActivo.orEmpty()
 
-    private fun cargarDiccionario(): List<EntradaDiccionario> {
+    private fun cargarDiccionario(): List<EntradaDiccionarioTexto> {
         val crudo = aplicacion.assets.open(ARCHIVO).bufferedReader().use { it.readText() }
         val arreglo = JSONArray(crudo)
         return (0 until arreglo.length()).map { i ->
             val objeto = arreglo.getJSONObject(i)
             val presentaciones = objeto.getJSONArray("presentaciones")
-            EntradaDiccionario(
+            EntradaDiccionarioTexto(
                 nombre = objeto.getString("nombre"),
                 principioActivo = objeto.getString("principioActivo"),
                 presentaciones = (0 until presentaciones.length()).map { p -> presentaciones.getString(p) }
             )
         }
     }
-
-    private data class EntradaDiccionario(
-        val nombre: String,
-        val principioActivo: String,
-        val presentaciones: List<String>
-    )
 
     private companion object {
         const val ARCHIVO = "diccionario_predictor.json"
