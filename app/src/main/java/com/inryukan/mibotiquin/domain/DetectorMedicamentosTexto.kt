@@ -12,7 +12,11 @@ data class MedicamentoDetectadoTexto(
     val presentacion: String
 )
 
-/** Pure multi-medicine matcher used by the predictor and the OCR analyzer. */
+/**
+ * Picks at most one dictionary entry per OCR line. With a large dictionary,
+ * matching every entry that shares an active ingredient would create many
+ * duplicate lines for a single product.
+ */
 object DetectorMedicamentosTexto {
 
     fun detectar(
@@ -20,31 +24,65 @@ object DetectorMedicamentosTexto {
         entradas: List<EntradaDiccionarioTexto>,
         limite: Int = 10
     ): List<MedicamentoDetectadoTexto> {
-        val encontrados = linkedMapOf<String, MedicamentoDetectadoTexto>()
+        val resultados = linkedMapOf<String, MedicamentoDetectadoTexto>()
+
         texto.lines()
             .map { it.trim() }
             .filter { it.length >= 6 }
             .forEach { linea ->
                 val normalizada = NormalizadorTexto.normalizar(linea)
-                entradas.forEach { entrada ->
-                    val nombre = NormalizadorTexto.normalizar(entrada.nombre)
-                    val principio = NormalizadorTexto.normalizar(entrada.principioActivo)
-                    val coincide = (nombre.length >= 4 && normalizada.contains(nombre)) ||
-                        (principio.length >= 5 && normalizada.contains(principio))
-                    val clave = NormalizadorTexto.normalizar(entrada.nombre)
-                    if (coincide && !encontrados.containsKey(clave)) {
-                        val dosis = NormalizadorTexto.extraerDosis(linea)
-                        val presentacion = NormalizadorTexto.extraerPresentacion(linea)
-                        val presentacionFinal = listOfNotNull(dosis, presentacion).joinToString(" · ")
-                            .ifBlank { entrada.presentaciones.firstOrNull().orEmpty() }
-                        encontrados[clave] = MedicamentoDetectadoTexto(
-                            nombre = entrada.nombre,
-                            principioActivo = entrada.principioActivo,
-                            presentacion = presentacionFinal
-                        )
-                    }
-                }
+                val mejor = mejorCoincidencia(normalizada, entradas) ?: return@forEach
+                val clave = NormalizadorTexto.normalizar(mejor.nombre)
+                if (clave.isBlank() || resultados.containsKey(clave)) return@forEach
+
+                val presentacion = presentacionPara(linea, mejor)
+                resultados[clave] = MedicamentoDetectadoTexto(
+                    nombre = mejor.nombre,
+                    principioActivo = mejor.principioActivo,
+                    presentacion = presentacion
+                )
             }
-        return encontrados.values.take(limite)
+
+        return resultados.values.take(limite)
+    }
+
+    private fun presentacionPara(
+        linea: String,
+        entrada: EntradaDiccionarioTexto
+    ): String {
+        val dosis = NormalizadorTexto.extraerDosis(linea)
+        if (!dosis.isNullOrBlank()) return dosis
+
+        val numerosLinea = Regex("""\d+""").findAll(linea).map { it.value }.toSet()
+        return entrada.presentaciones.firstOrNull { presentacion ->
+            val primerNumero = Regex("""\d+""").find(presentacion)?.value
+            primerNumero != null && numerosLinea.contains(primerNumero)
+        } ?: entrada.presentaciones.firstOrNull().orEmpty()
+    }
+
+    private fun mejorCoincidencia(
+        lineaNormalizada: String,
+        entradas: List<EntradaDiccionarioTexto>
+    ): EntradaDiccionarioTexto? {
+        val porNombre = entradas
+            .filter { entrada ->
+                val nombre = NormalizadorTexto.normalizar(entrada.nombre)
+                nombre.length >= 4 && lineaNormalizada.contains(nombre)
+            }
+            .maxByOrNull { NormalizadorTexto.normalizar(it.nombre).length }
+
+        if (porNombre != null) return porNombre
+
+        return entradas
+            .filter { entrada ->
+                val principio = NormalizadorTexto.normalizar(entrada.principioActivo)
+                principio.length >= 5 && lineaNormalizada.contains(principio)
+            }
+            .maxWith(
+                compareBy<EntradaDiccionarioTexto> { entrada ->
+                    NormalizadorTexto.normalizar(entrada.nombre) ==
+                        NormalizadorTexto.normalizar(entrada.principioActivo)
+                }.thenBy { NormalizadorTexto.normalizar(it.nombre).length }
+            )
     }
 }

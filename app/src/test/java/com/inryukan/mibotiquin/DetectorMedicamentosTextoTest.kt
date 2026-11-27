@@ -11,13 +11,17 @@ class DetectorMedicamentosTextoTest {
     private val entradas = listOf(
         EntradaDiccionarioTexto("Sertralina", "Sertralina", listOf("50 mg x 30 comprimidos")),
         EntradaDiccionarioTexto("Losartán", "Losartán", listOf("50 mg x 30 comprimidos")),
-        EntradaDiccionarioTexto("Eutirox", "Levotiroxina", listOf("100 mcg x 100 comprimidos")),
+        EntradaDiccionarioTexto("Eutirox", "Levotiroxina", listOf("50 mcg x 100 comprimidos", "100 mcg x 100 comprimidos")),
         EntradaDiccionarioTexto("Glafornil XR", "Metformina", listOf("750 mg x 30 comprimidos")),
         EntradaDiccionarioTexto("GlafornilXR", "Metformina", listOf("750 mg x 30 comprimidos")),
         EntradaDiccionarioTexto("Alfexa", "Fexofenadina", listOf("180 mg x 30 comprimidos")),
         EntradaDiccionarioTexto("Xanax", "Alprazolam", listOf("0,5 mg x 30 comprimidos")),
         EntradaDiccionarioTexto("Prinivil", "Lisinopril", listOf("10 mg x 30 comprimidos")),
-        EntradaDiccionarioTexto("Lisinopril", "Lisinopril", listOf("10 mg x 30 comprimidos"))
+        EntradaDiccionarioTexto("Lisinopril", "Lisinopril", listOf("10 mg x 30 comprimidos")),
+        EntradaDiccionarioTexto("Sertralina Sandoz", "Sertralina", listOf("50 mg x 30 comprimidos")),
+        EntradaDiccionarioTexto("Sertralina Mintlab", "Sertralina", listOf("100 mg x 30 comprimidos")),
+        EntradaDiccionarioTexto("Losartán Sandoz", "Losartán", listOf("50 mg x 30 comprimidos")),
+        EntradaDiccionarioTexto("Glucophage", "Metformina", listOf("850 mg x 30 comprimidos"))
     )
 
     @Test
@@ -39,6 +43,21 @@ class DetectorMedicamentosTextoTest {
         )
         assertTrue(detectados.none { it.nombre == "GlafornilXR" })
         assertTrue(detectados.first { it.nombre == "Alfexa" }.principioActivo == "Fexofenadina")
+        assertEquals(
+            "100 mcg x 100 comprimidos",
+            detectados.first { it.nombre == "Eutirox" }.presentacion
+        )
+    }
+
+    @Test
+    fun `una linea con principio comun no genera multiples medicamentos`() {
+        val texto = "0430595 SERTRALINA (B) 5 01,00"
+
+        val detectados = DetectorMedicamentosTexto.detectar(texto, entradas)
+
+        assertEquals(1, detectados.size)
+        assertEquals("Sertralina", detectados.first().nombre)
+        assertTrue(detectados.none { it.nombre.startsWith("Sertralina ") })
     }
 
     @Test
