@@ -1,5 +1,6 @@
 package com.inryukan.mibotiquin.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -38,5 +39,9 @@ data class RetiroBoletaEntity(
     val codigoBarrasValor: String? = null,
     /** ZXing BarcodeFormat ordinal, as produced by BoletaAnalyzer. */
     val codigoBarrasFormato: Int? = null,
-    val rutaImagenBoleta: String? = null
+    val rutaImagenBoleta: String? = null,
+    @ColumnInfo(defaultValue = "1")
+    val cantidadCajas: Int = 1,
+    @ColumnInfo(defaultValue = "1")
+    val comprimidosDiarios: Int = 1
 )

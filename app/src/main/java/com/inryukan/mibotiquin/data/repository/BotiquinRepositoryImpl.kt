@@ -94,6 +94,8 @@ class BotiquinRepositoryImpl(private val database: AppDatabase) : BotiquinReposi
                 medicamentoId = medicamento.id,
                 fechaRetiroMillis = linea.fechaRetiroMillis,
                 proximoRetiroMillis = linea.proximoRetiroMillis,
+                cantidadCajas = linea.cantidadCajas,
+                comprimidosDiarios = linea.comprimidosDiarios,
                 farmaciaNombre = linea.farmaciaNombre,
                 codigoBarrasValor = linea.codigoBarrasValor,
                 codigoBarrasFormato = linea.codigoBarrasFormato,

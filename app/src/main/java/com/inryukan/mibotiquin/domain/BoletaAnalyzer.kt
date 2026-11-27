@@ -96,10 +96,14 @@ class BoletaAnalyzer(private val context: Context) {
         recognizer.close()
 
         val detectados = predictor.sugerirVariosDesdeTexto(texto)
+        val fechasGenerales = RegexBoleta.fechas(texto)
+        val fechasDespacho = texto.lines()
+            .filter { it.contains("PROX", ignoreCase = true) || it.contains("DESPACHO", ignoreCase = true) }
+            .flatMap { RegexBoleta.fechas(it) }
         BoletaAnalysisResult(
             rutaImagen = archivo.absolutePath,
             codigos = codigos,
-            fechas = RegexBoleta.fechas(texto).take(20),
+            fechas = (fechasDespacho + fechasGenerales).distinct().take(20),
             farmaciaSugerida = if (modo == ModoAnalisis.BOLETA) buscarFarmacia(texto) else null,
             medicamentoSugerido = detectados.firstOrNull()?.let { primera ->
                 MedicamentoSugerido(

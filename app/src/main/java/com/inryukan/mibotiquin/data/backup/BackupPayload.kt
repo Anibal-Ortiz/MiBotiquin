@@ -28,7 +28,6 @@ data class BackupPayload(
                     .put("nombreComercial", m.nombreComercial)
                     .put("dosisPresentacion", m.dosisPresentacion)
                     .put("cicloDias", m.cicloDias)
-                    .put("diaCorteSeguro", m.diaCorteSeguro)
                     .put("activo", m.activo)
             )
         }
@@ -47,6 +46,8 @@ data class BackupPayload(
                     .put("codigoBarrasValor", r.codigoBarrasValor)
                     .put("codigoBarrasFormato", r.codigoBarrasFormato)
                     .put("rutaImagenBoleta", r.rutaImagenBoleta)
+                    .put("cantidadCajas", r.cantidadCajas)
+                    .put("comprimidosDiarios", r.comprimidosDiarios)
             )
         }
         root.put("retiros", retirosJson)
@@ -98,7 +99,6 @@ data class BackupPayload(
                     nombreComercial = o.getString("nombreComercial"),
                     dosisPresentacion = o.getString("dosisPresentacion"),
                     cicloDias = o.getInt("cicloDias"),
-                    diaCorteSeguro = o.optIntegerOrNull("diaCorteSeguro"),
                     activo = o.getBoolean("activo")
                 )
             }
@@ -114,7 +114,9 @@ data class BackupPayload(
                     farmaciaNombre = o.optStringOrNull("farmaciaNombre"),
                     codigoBarrasValor = o.optStringOrNull("codigoBarrasValor"),
                     codigoBarrasFormato = o.optIntegerOrNull("codigoBarrasFormato"),
-                    rutaImagenBoleta = o.optStringOrNull("rutaImagenBoleta")
+                    rutaImagenBoleta = o.optStringOrNull("rutaImagenBoleta"),
+                    cantidadCajas = o.optInt("cantidadCajas", 1),
+                    comprimidosDiarios = o.optInt("comprimidosDiarios", 1)
                 )
             }
             val codigosArray = root.optJSONArray("codigos") ?: JSONArray()

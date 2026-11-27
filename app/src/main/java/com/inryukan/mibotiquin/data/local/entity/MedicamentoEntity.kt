@@ -10,6 +10,5 @@ data class MedicamentoEntity(
     val nombreComercial: String,
     val dosisPresentacion: String,
     val cicloDias: Int = 30,
-    val diaCorteSeguro: Int? = null,
     val activo: Boolean = true
 )

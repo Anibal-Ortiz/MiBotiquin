@@ -12,6 +12,8 @@ data class LineaRecetaParaGuardar(
     val orden: Int,
     val fechaRetiroMillis: Long,
     val proximoRetiroMillis: Long,
+    val cantidadCajas: Int,
+    val comprimidosDiarios: Int,
     val farmaciaNombre: String?,
     val codigoBarrasValor: String?,
     val codigoBarrasFormato: Int?,

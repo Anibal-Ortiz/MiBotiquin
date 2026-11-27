@@ -11,7 +11,7 @@ import com.inryukan.mibotiquin.data.repository.LineaRecetaParaGuardar
 import com.inryukan.mibotiquin.domain.AlarmScheduler
 import com.inryukan.mibotiquin.domain.BoletaAnalysisResult
 import com.inryukan.mibotiquin.domain.BoletaAnalyzer
-import com.inryukan.mibotiquin.domain.CicloCalculator
+import com.inryukan.mibotiquin.domain.CoberturaCalculator
 import com.inryukan.mibotiquin.domain.ModoAnalisis
 import com.inryukan.mibotiquin.domain.NormalizadorTexto
 import com.inryukan.mibotiquin.util.Fechas
@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class CampoLinea { NOMBRE, DOSIS, CICLO, DIA_CORTE, FECHA, FARMACIA, CODIGO }
+enum class CampoLinea { NOMBRE, DOSIS, CICLO, CAJAS, COMPRIMIDOS_DIARIOS, FECHA, FARMACIA, CODIGO }
 enum class CampoReceta { FECHA_EMISION, NOTAS }
 
 data class LineaUi(
@@ -34,8 +34,9 @@ data class LineaUi(
     val nombre: String = "",
     val dosis: String = "",
     val cicloDias: String = "30",
-    val diaCorte: String = "",
-    val fecha: String = Fechas.texto(java.time.LocalDate.now()),
+    val cajas: String = "1",
+    val comprimidosDiarios: String = "1",
+    val fecha: String = "",
     val farmacia: String = "",
     val codigoValor: String = "",
     val codigoFormato: BarcodeFormat? = null,
@@ -94,7 +95,8 @@ class RecetaViewModel(
                         CampoLinea.NOMBRE -> linea.copy(nombre = valor)
                         CampoLinea.DOSIS -> linea.copy(dosis = valor)
                         CampoLinea.CICLO -> linea.copy(cicloDias = valor)
-                        CampoLinea.DIA_CORTE -> linea.copy(diaCorte = valor)
+                        CampoLinea.CAJAS -> linea.copy(cajas = valor)
+                        CampoLinea.COMPRIMIDOS_DIARIOS -> linea.copy(comprimidosDiarios = valor)
                         CampoLinea.FECHA -> linea.copy(fecha = valor)
                         CampoLinea.FARMACIA -> linea.copy(farmacia = valor)
                         CampoLinea.CODIGO -> linea.copy(
@@ -235,7 +237,7 @@ class RecetaViewModel(
                                     clave = clavesNuevas[indiceDetectado],
                                     analisis = resultado,
                                     rutaImagen = resultado.rutaImagen,
-                                    fecha = fecha ?: Fechas.texto(java.time.LocalDate.now()),
+                                    fecha = fecha.orEmpty(),
                                     farmacia = farmacia.orEmpty(),
                                     codigoValor = codigo?.valor.orEmpty(),
                                     codigoFormato = codigo?.formato
@@ -279,9 +281,9 @@ class RecetaViewModel(
                     nombre = linea.medicamento.nombreComercial,
                     dosis = linea.medicamento.dosisPresentacion,
                     cicloDias = linea.medicamento.cicloDias.toString(),
-                    diaCorte = linea.medicamento.diaCorteSeguro?.toString().orEmpty(),
-                    fecha = retiro?.let { Fechas.texto(it.fechaRetiroMillis) }
-                        ?: Fechas.texto(java.time.LocalDate.now()),
+                    cajas = (retiro?.cantidadCajas ?: 1).toString(),
+                    comprimidosDiarios = (retiro?.comprimidosDiarios ?: 1).toString(),
+                    fecha = retiro?.let { Fechas.texto(it.fechaRetiroMillis) }.orEmpty(),
                     farmacia = retiro?.farmaciaNombre.orEmpty(),
                     codigoValor = retiro?.codigoBarrasValor.orEmpty(),
                     codigoFormato = retiro?.codigoBarrasFormato?.let { ordinal ->
@@ -321,8 +323,19 @@ class RecetaViewModel(
                 )
                 val lineas = lineasValidas.mapIndexed { indice, linea ->
                     val ciclo = linea.cicloDias.toIntOrNull()?.coerceIn(1, 365) ?: 30
-                    val diaCorte = linea.diaCorte.toIntOrNull()?.takeIf { it in 1..31 }
-                    val fechaMillis = Fechas.aMillis(linea.fecha) ?: System.currentTimeMillis()
+                    val cajas = linea.cajas.toIntOrNull()?.coerceIn(1, 20) ?: 1
+                    val diarios = linea.comprimidosDiarios.toIntOrNull()?.coerceIn(1, 20) ?: 1
+                    val diasCobertura = CoberturaCalculator.dias(linea.dosis, cajas, diarios, ciclo)
+                    val fechaBoleta = Fechas.aMillis(linea.fecha)
+                    val fechaMillis = fechaBoleta ?: System.currentTimeMillis()
+                    val proximoMillis = if (fechaBoleta != null) {
+                        Fechas.aLas9(
+                            java.time.Instant.ofEpochMilli(fechaBoleta)
+                                .atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+                        )
+                    } else {
+                        Fechas.aLas9(java.time.LocalDate.now().plusDays(diasCobertura.toLong()))
+                    }
                     val codigos: MutableList<Pair<String, Int?>> =
                         (linea.analisis?.codigos?.map { it.valor.trim() to it.formato.ordinal }
                             ?: emptyList()).toMutableList()
@@ -334,14 +347,13 @@ class RecetaViewModel(
                             id = linea.medicamentoId ?: 0,
                             nombreComercial = linea.nombre.trim(),
                             dosisPresentacion = linea.dosis.trim().ifBlank { "Sin dosis especificada" },
-                            cicloDias = ciclo,
-                            diaCorteSeguro = diaCorte
+                            cicloDias = ciclo
                         ),
                         orden = indice,
                         fechaRetiroMillis = fechaMillis,
-                        proximoRetiroMillis = Fechas.aLas9(
-                            CicloCalculator.proximoRetiro(fechaMillis, ciclo, diaCorte)
-                        ),
+                        proximoRetiroMillis = proximoMillis,
+                        cantidadCajas = cajas,
+                        comprimidosDiarios = diarios,
                         farmaciaNombre = linea.farmacia.trim().ifBlank { null },
                         codigoBarrasValor = linea.codigoValor.trim().ifBlank { null },
                         codigoBarrasFormato = linea.codigoFormato?.ordinal,

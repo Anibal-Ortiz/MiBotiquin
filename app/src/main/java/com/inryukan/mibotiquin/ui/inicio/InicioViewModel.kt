@@ -68,12 +68,8 @@ class InicioViewModel(
                     val proximo = if (ultimo == null) {
                         hoy
                     } else {
-                        CicloCalculator.proximoRetiro(
-                            ultimo.fechaRetiroMillis,
-                            medicamento.cicloDias,
-                            medicamento.diaCorteSeguro,
-                            hoy
-                        )
+                        java.time.Instant.ofEpochMilli(ultimo.proximoRetiroMillis)
+                            .atZone(java.time.ZoneId.systemDefault()).toLocalDate()
                     }
                     TratamientoItem(
                         medicamento = medicamento,

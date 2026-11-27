@@ -259,8 +259,14 @@ private fun LineaCard(
                     tipo = KeyboardType.Number
                 )
                 CampoTexto(
-                    "Día corte (1-31)", linea.diaCorte,
-                    { onCampo(CampoLinea.DIA_CORTE, it) },
+                    "Cajas", linea.cajas,
+                    { onCampo(CampoLinea.CAJAS, it) },
+                    modifier = Modifier.weight(1f),
+                    tipo = KeyboardType.Number
+                )
+                CampoTexto(
+                    "Comprimidos diarios", linea.comprimidosDiarios,
+                    { onCampo(CampoLinea.COMPRIMIDOS_DIARIOS, it) },
                     modifier = Modifier.weight(1f),
                     tipo = KeyboardType.Number
                 )
@@ -326,7 +332,7 @@ private fun LineaCard(
                 }
             }
 
-            CampoTexto("Fecha de retiro (dd/MM/aaaa)", linea.fecha, onCambio = { onCampo(CampoLinea.FECHA, it) })
+            CampoTexto("Fecha de retiro de la boleta (opcional)", linea.fecha, onCambio = { onCampo(CampoLinea.FECHA, it) })
             CampoTexto("Farmacia", linea.farmacia, onCambio = { onCampo(CampoLinea.FARMACIA, it) })
             CampoTexto("Código de barras", linea.codigoValor, onCambio = { onCampo(CampoLinea.CODIGO, it) })
         }

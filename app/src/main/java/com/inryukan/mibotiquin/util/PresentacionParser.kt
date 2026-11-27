@@ -8,10 +8,12 @@ object PresentacionParser {
         RegexOption.IGNORE_CASE
     )
 
-    fun cicloDesdePresentacion(texto: String): Int? =
+    fun comprimidosPorCaja(texto: String): Int? =
         unidades.find(texto)
             ?.groupValues
             ?.getOrNull(1)
             ?.toIntOrNull()
             ?.takeIf { it in 1..365 }
+
+    fun cicloDesdePresentacion(texto: String): Int? = comprimidosPorCaja(texto)
 }

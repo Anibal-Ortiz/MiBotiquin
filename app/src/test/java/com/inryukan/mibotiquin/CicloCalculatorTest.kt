@@ -13,22 +13,17 @@ class CicloCalculatorTest {
         fecha.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
     @Test
-    fun `ciclo de 30 dias sin dia de corte`() {
+    fun `ciclo simple sin dia de corte`() {
         val ultimo = LocalDate.of(2026, 1, 15)
-        val resultado = CicloCalculator.proximoRetiro(millis(ultimo), 30, null, LocalDate.of(2026, 1, 15))
+        val resultado = CicloCalculator.proximoRetiro(millis(ultimo), 30, LocalDate.of(2026, 1, 15))
         assertEquals(LocalDate.of(2026, 2, 14), resultado)
     }
 
     @Test
-    fun `dia de corte se respeta aun cuando cae despues del ciclo`() {
+    fun `si la fecha ya paso se muestra hoy`() {
         val ultimo = LocalDate.of(2026, 1, 15)
-        val resultado = CicloCalculator.proximoRetiro(millis(ultimo), 30, 1, LocalDate.of(2026, 1, 15))
-        assertEquals(LocalDate.of(2026, 3, 1), resultado)
-    }
-
-    @Test
-    fun `dia 31 se ajusta a meses cortos`() {
-        assertEquals(LocalDate.of(2026, 2, 28), CicloCalculator.fechaConDia(LocalDate.of(2026, 2, 10), 31))
+        val resultado = CicloCalculator.proximoRetiro(millis(ultimo), 30, LocalDate.of(2026, 5, 10))
+        assertEquals(LocalDate.of(2026, 5, 10), resultado)
     }
 
     @Test
