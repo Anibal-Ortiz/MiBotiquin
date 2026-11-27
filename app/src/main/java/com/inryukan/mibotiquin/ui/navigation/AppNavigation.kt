@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -48,7 +49,10 @@ fun AppNavigation(app: MiBotiquinApp, startRoute: String = RUTA_INICIO) {
     Scaffold(
         bottomBar = {
             if (mostrarBarra) {
-                NavigationBar {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                    contentColor = MaterialTheme.colorScheme.primary
+                ) {
                     destinos.forEach { destino ->
                         NavigationBarItem(
                             selected = rutaActual == destino.ruta,

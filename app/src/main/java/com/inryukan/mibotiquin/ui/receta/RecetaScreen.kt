@@ -57,7 +57,9 @@ import com.inryukan.mibotiquin.data.local.entity.MedicamentoEntity
 import com.inryukan.mibotiquin.data.predictor.SugerenciaPredictor
 import com.inryukan.mibotiquin.domain.ModoAnalisis
 import com.inryukan.mibotiquin.ui.AppViewModelFactory
+import com.inryukan.mibotiquin.ui.components.BotonCalmo
 import com.inryukan.mibotiquin.ui.components.CampoTexto
+import com.inryukan.mibotiquin.ui.components.FondoCalmo
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,7 +110,8 @@ fun RecetaScreen(
         viewModel.guardado.collect { onVolver() }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    FondoCalmo {
+        Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
             title = { Text(if (state.editandoRecetaId != null) "Editar receta" else "Registrar receta") },
             navigationIcon = {
@@ -165,28 +168,26 @@ fun RecetaScreen(
                 )
             }
 
-            Button(onClick = { viewModel.agregarLinea() }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Add, contentDescription = null)
-                Spacer(Modifier.padding(4.dp))
-                Text("Agregar medicamento")
-            }
+            BotonCalmo(
+                texto = "+ Agregar medicamento",
+                onClick = { viewModel.agregarLinea() },
+                modifier = Modifier.fillMaxWidth()
+            )
 
             state.mensaje?.let {
                 Text(it, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
             }
             state.error?.let { Text("Error: $it", color = MaterialTheme.colorScheme.error) }
 
-            Button(
+            BotonCalmo(
+                texto = if (state.guardando) "Guardando…" else "Guardar receta",
                 onClick = { viewModel.guardar() },
                 enabled = !state.guardando,
                 modifier = Modifier.fillMaxWidth()
-            ) {
-                if (state.guardando) CircularProgressIndicator(modifier = Modifier.height(20.dp))
-                Spacer(Modifier.padding(4.dp))
-                Text("Guardar receta")
-            }
+            )
             Spacer(Modifier.height(24.dp))
         }
+    }
     }
 }
 

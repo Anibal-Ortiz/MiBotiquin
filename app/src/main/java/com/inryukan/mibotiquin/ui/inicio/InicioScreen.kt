@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -47,6 +48,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.inryukan.mibotiquin.MiBotiquinApp
 import com.inryukan.mibotiquin.ui.AppViewModelFactory
 import com.inryukan.mibotiquin.ui.components.AdBannerBar
+import com.inryukan.mibotiquin.ui.components.BotonCalmo
+import com.inryukan.mibotiquin.ui.components.FondoCalmo
+import com.inryukan.mibotiquin.ui.components.TarjetaReceta
+import com.inryukan.mibotiquin.ui.components.TarjetaSuave
 import com.inryukan.mibotiquin.util.Fechas
 import com.inryukan.mibotiquin.util.abrirAjustesAlarmasExactas
 import com.inryukan.mibotiquin.util.puedeProgramarAlarmasExactas
@@ -74,108 +79,115 @@ fun InicioScreen(
         onDispose { }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("MiBotiquín CLP") })
-
-        LazyColumn(
-            modifier = Modifier.weight(1f),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
+    FondoCalmo {
+        Column(modifier = Modifier.fillMaxSize()) {
+            TopAppBar(
+                title = {
+                    Text(
+                        "MiBotiquín CLP",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold
                     )
-                ) {
-                    Column(Modifier.padding(16.dp)) {
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+            )
+
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                item {
+                    TarjetaSuave {
                         Text(
-                            text = "Resumen del mes",
+                            "Tu botiquín, en calma",
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold
                         )
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(10.dp))
                         ResumenFila("Retiros registrados", state.totalRetiros.toString())
                         ResumenFila("Próximo retiro", state.proximoRetiro ?: "Sin retiros registrados")
                     }
                 }
-            }
 
-            if (!puedeProgramarAlarmasExactas(context)) {
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.errorContainer
-                        )
-                    ) {
-                        Column(Modifier.padding(16.dp)) {
-                            Text(
-                                "Para recibir avisos exactos de retiro, habilita el permiso de alarmas y recordatorios.",
-                                style = MaterialTheme.typography.bodyMedium
+                if (!puedeProgramarAlarmasExactas(context)) {
+                    item {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.medium,
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer
                             )
-                            Spacer(Modifier.height(8.dp))
-                            Button(
-                                onClick = {
+                        ) {
+                            Column(Modifier.padding(18.dp)) {
+                                Text(
+                                    "Activa los recordatorios para no olvidar tus retiros.",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Spacer(Modifier.height(10.dp))
+                                BotonCalmo(texto = "Habilitar alarmas", onClick = {
                                     context.startActivity(
                                         Intent().abrirAjustesAlarmasExactas(context)
                                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                     )
-                                }
-                            ) { Text("Habilitar alarmas exactas") }
+                                })
+                            }
                         }
                     }
                 }
-            }
 
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        "Recetas activas",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Button(onClick = onRegistrar) {
-                        Icon(Icons.Default.Add, contentDescription = null)
-                        Spacer(Modifier.padding(4.dp))
-                        Text("Registrar receta")
-                    }
-                }
-            }
-
-            if (state.recetas.isEmpty()) {
                 item {
-                    Text(
-                        text = "Aún no hay recetas. Registra una para ver aquí sus medicamentos y próximos cupos.",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
-
-            items(state.recetas, key = { it.receta.id }) { receta ->
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
                         Text(
-                            "Receta del ${Fechas.texto(receta.receta.fechaEmisionMillis)}",
-                            fontWeight = FontWeight.Bold
-                        )
-                        receta.receta.notas?.let {
-                            if (it.isNotBlank()) Text(it, style = MaterialTheme.typography.bodyMedium)
-                        }
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            "${receta.tratamientos.size} medicamento(s)",
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                        Text(
-                            receta.urgencia,
-                            color = MaterialTheme.colorScheme.primary,
+                            "Recetas activas",
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.SemiBold
+                        )
+                        BotonCalmo(texto = "Nueva receta", onClick = onRegistrar)
+                    }
+                }
+
+                if (state.recetas.isEmpty()) {
+                    item {
+                        TarjetaSuave {
+                            Text(
+                                "Todavía no hay recetas. Registra una para ver aquí sus medicamentos y próximos cupos.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(Modifier.height(12.dp))
+                            BotonCalmo(texto = "Registrar mi primera receta", onClick = onRegistrar)
+                        }
+                    }
+                }
+
+                items(state.recetas, key = { it.receta.id }) { receta ->
+                    TarjetaReceta(
+                        cabecera = {
+                            Column {
+                                Text(
+                                    "Receta del ${Fechas.texto(receta.receta.fechaEmisionMillis)}",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                receta.receta.notas?.let { nota ->
+                                    if (nota.isNotBlank()) {
+                                        Text(nota, style = MaterialTheme.typography.bodySmall)
+                                    }
+                                }
+                            }
+                        }
+                    ) {
+                        Text(
+                            "${receta.tratamientos.size} medicamento(s) · ${receta.urgencia}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
                         )
 
                         receta.tratamientos.forEach { tratamiento ->
@@ -184,61 +196,60 @@ fun InicioScreen(
                                     .fillMaxWidth()
                                     .padding(top = 12.dp)
                             ) {
-                                Text(tratamiento.medicamento.nombreComercial, fontWeight = FontWeight.Bold)
+                                Text(tratamiento.medicamento.nombreComercial, fontWeight = FontWeight.SemiBold)
                                 Text(
                                     tratamiento.medicamento.dosisPresentacion,
-                                    style = MaterialTheme.typography.bodyMedium
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Text(
                                     "${tratamiento.urgencia} · Próximo: ${Fechas.texto(tratamiento.proximoRetiro)}",
-                                    style = MaterialTheme.typography.bodyMedium
+                                    style = MaterialTheme.typography.bodySmall
                                 )
-                                Button(
+                                Spacer(Modifier.height(8.dp))
+                                BotonCalmo(
+                                    texto = "Mostrar en Caja",
                                     onClick = { onCaja(tratamiento.medicamento.id) },
                                     enabled = tratamiento.codigoValor != null
-                                ) {
-                                    Icon(Icons.Default.QrCode, contentDescription = null)
-                                    Spacer(Modifier.padding(4.dp))
-                                    Text("Mostrar en Caja")
-                                }
+                                )
                             }
                         }
 
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(10.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(onClick = { onEditar(receta.receta.id) }) {
-                                Icon(Icons.Default.Edit, contentDescription = null)
-                                Spacer(Modifier.padding(4.dp))
-                                Text("Editar receta")
-                            }
+                            BotonCalmo(texto = "Editar receta", onClick = { onEditar(receta.receta.id) })
                             IconButton(onClick = { recetaABorrar = receta.receta.id }) {
-                                Icon(Icons.Default.Delete, contentDescription = "Eliminar receta")
+                                Icon(
+                                    Icons.Default.Delete,
+                                    contentDescription = "Eliminar receta",
+                                    tint = MaterialTheme.colorScheme.error
+                                )
                             }
                         }
                     }
                 }
             }
-        }
 
-        recetaABorrar?.let { id ->
-            AlertDialog(
-                onDismissRequest = { recetaABorrar = null },
-                title = { Text("Eliminar receta") },
-                text = { Text("¿Eliminar la receta? Se borrarán también sus medicamentos, retiros y códigos asociados.") },
-                confirmButton = {
-                    TextButton(onClick = {
-                        viewModel.eliminarReceta(id)
-                        recetaABorrar = null
-                    }) { Text("Eliminar") }
-                },
-                dismissButton = {
-                    TextButton(onClick = { recetaABorrar = null }) { Text("Cancelar") }
-                }
-            )
-        }
+            recetaABorrar?.let { id ->
+                AlertDialog(
+                    onDismissRequest = { recetaABorrar = null },
+                    title = { Text("Eliminar receta") },
+                    text = { Text("¿Eliminar la receta? Se borrarán también sus medicamentos, retiros y códigos asociados.") },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            viewModel.eliminarReceta(id)
+                            recetaABorrar = null
+                        }) { Text("Eliminar") }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { recetaABorrar = null }) { Text("Cancelar") }
+                    }
+                )
+            }
 
-        if (!state.isPro) {
-            AdBannerBar()
+            if (!state.isPro) {
+                AdBannerBar()
+            }
         }
     }
 }
@@ -250,7 +261,7 @@ private fun ResumenFila(etiqueta: String, valor: String) {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(etiqueta, style = MaterialTheme.typography.bodyMedium)
-        Text(valor, fontWeight = FontWeight.Bold)
+        Text(valor, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     }
     Spacer(Modifier.height(6.dp))
 }
