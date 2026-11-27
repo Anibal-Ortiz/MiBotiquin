@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -89,7 +90,7 @@ fun AjustesRespaldoScreen(
                     Spacer(Modifier.height(10.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Switch(checked = isPro, onCheckedChange = { viewModel.setPro(it) })
-                        Spacer(Modifier.padding(4.dp))
+                        Spacer(Modifier.width(4.dp))
                         Text(if (isPro) "Sin anuncios activado" else "Versión con anuncios")
                     }
                     Spacer(Modifier.height(8.dp))

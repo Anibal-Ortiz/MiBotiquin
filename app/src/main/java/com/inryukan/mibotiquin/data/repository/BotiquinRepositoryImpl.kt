@@ -37,6 +37,12 @@ class BotiquinRepositoryImpl(private val database: AppDatabase) : BotiquinReposi
 
     override suspend fun retiro(id: Long): RetiroBoletaEntity? = retiroDao.getById(id)
 
+    override suspend fun actualizarRutaImagenBoleta(retiroId: Long, ruta: String) =
+        retiroDao.actualizarRutaImagen(retiroId, ruta)
+
+    override suspend fun quitarFotoBoleta(retiroId: Long) =
+        retiroDao.quitarRutaImagen(retiroId)
+
     override suspend fun ultimoRetiro(medicamentoId: Long): RetiroBoletaEntity? =
         retiroDao.ultimoPorMedicamento(medicamentoId)
 

@@ -253,6 +253,14 @@
     ]
   },
   {
+    "nombre": "Bisopril",
+    "principioActivo": "Bisoprolol",
+    "presentaciones": [
+      "5 mg x 30 comprimidos",
+      "10 mg x 30 comprimidos"
+    ]
+  },
+  {
     "nombre": "Carvedilol",
     "principioActivo": "Carvedilol",
     "presentaciones": [

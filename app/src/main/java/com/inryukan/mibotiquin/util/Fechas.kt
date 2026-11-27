@@ -10,6 +10,7 @@ import java.time.format.DateTimeFormatter
 object Fechas {
 
     private val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+    private val formatterCorto: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yy")
     private val meses = mapOf(
         "ene" to 1, "feb" to 2, "mar" to 3, "abr" to 4, "may" to 5, "jun" to 6,
         "jul" to 7, "ago" to 8, "sep" to 9, "sept" to 9, "oct" to 10,
@@ -29,12 +30,16 @@ object Fechas {
             .getOrNull()
             ?.let { return it.atTime(hora, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() }
 
+        runCatching { LocalDate.parse(limpio, formatterCorto) }
+            .getOrNull()
+            ?.let { return it.atTime(hora, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() }
+
         RegexBoleta.FECHA_TEXTO.find(limpio)?.let { match ->
-            val numeros = Regex("""\d+""").findAll(match.value).map { it.value.toInt() }.toList()
-            val mesNombre = Regex("""[a-z]+""", RegexOption.IGNORE_CASE).find(match.value)?.value?.lowercase()
-            val mes = meses[mesNombre] ?: return null
-            val dia = numeros.getOrNull(0) ?: return null
-            val anio = numeros.getOrNull(1) ?: return null
+            val mesNormalizado = match.groupValues[2].lowercase().replace('0', 'o')
+            val mes = if (mesNormalizado == "a9" || mesNormalizado == "a9o") 8
+            else meses[mesNormalizado] ?: return null
+            val dia = match.groupValues[1].toIntOrNull() ?: return null
+            val anio = match.groupValues[3].toIntOrNull() ?: return null
             val anioCompleto = if (anio < 100) 2000 + anio else anio
             return runCatching { LocalDate.of(anioCompleto, mes, dia) }
                 .getOrNull()

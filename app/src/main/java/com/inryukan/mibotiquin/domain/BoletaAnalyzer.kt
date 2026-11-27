@@ -39,9 +39,12 @@ data class BoletaAnalysisResult(
     val rutaImagen: String,
     val codigos: List<BarcodeDetectado>,
     val fechas: List<String>,
+    val fechaEmision: String? = null,
     val farmaciaSugerida: String?,
     val medicamentoSugerido: MedicamentoSugerido?,
     val medicamentosDetectados: List<SugerenciaPredictor> = emptyList(),
+    /** Fecha de próximo despacho de cada medicamento detectado, en el mismo orden. */
+    val fechasPorMedicamento: List<String> = emptyList(),
     val lineasEvidencia: List<String>,
     val modo: ModoAnalisis = ModoAnalisis.BOLETA
 )
@@ -96,14 +99,41 @@ class BoletaAnalyzer(private val context: Context) {
         recognizer.close()
 
         val detectados = predictor.sugerirVariosDesdeTexto(texto)
+        val lineas = texto.lines().map { it.trim() }
         val fechasGenerales = RegexBoleta.fechas(texto)
-        val fechasDespacho = texto.lines()
-            .filter { it.contains("PROX", ignoreCase = true) || it.contains("DESPACHO", ignoreCase = true) }
+        val fechasDespacho = lineas
+            .filter {
+                it.contains("PROX", ignoreCase = true) ||
+                    it.contains("DESPACHO", ignoreCase = true) ||
+                    it.contains("ESPACHO", ignoreCase = true)
+            }
             .flatMap { RegexBoleta.fechas(it) }
+        val fechas = (if (fechasDespacho.isNotEmpty()) fechasDespacho else fechasGenerales)
+            .distinct()
+            .take(20)
+        val fechasPorMedicamento = detectados.map { sugerencia ->
+            val nombre = NormalizadorTexto.normalizar(sugerencia.nombre)
+            val indice = lineas.indexOfFirst { NormalizadorTexto.normalizar(it).contains(nombre) }
+            if (indice < 0) {
+                ""
+            } else {
+                (indice + 1 until minOf(indice + 5, lineas.size))
+                    .firstNotNullOfOrNull { posicion ->
+                        val linea = lineas[posicion]
+                        if (linea.contains("PROX", ignoreCase = true) ||
+                            linea.contains("DESPACHO", ignoreCase = true) ||
+                            linea.contains("ESPACHO", ignoreCase = true)
+                        ) RegexBoleta.fechas(linea).firstOrNull() else null
+                    }
+                    .orEmpty()
+            }
+        }
         BoletaAnalysisResult(
             rutaImagen = archivo.absolutePath,
             codigos = codigos,
-            fechas = (fechasDespacho + fechasGenerales).distinct().take(20),
+            fechas = fechas,
+            fechaEmision = if (modo == ModoAnalisis.BOLETA) RegexBoleta.fechaEmision(texto) else null,
+            fechasPorMedicamento = fechasPorMedicamento,
             farmaciaSugerida = if (modo == ModoAnalisis.BOLETA) buscarFarmacia(texto) else null,
             medicamentoSugerido = detectados.firstOrNull()?.let { primera ->
                 MedicamentoSugerido(
@@ -156,13 +186,19 @@ class BoletaAnalyzer(private val context: Context) {
         return resultado
     }
 
-    private fun buscarFarmacia(texto: String): String? = texto.lines()
-        .map { it.trim() }
-        .firstOrNull { linea ->
-            linea.length in 4..60 && listOf("FARMACIA", "BOTICA", "DROGUERIA", "FARMA").any {
-                linea.contains(it, ignoreCase = true)
+    private fun buscarFarmacia(texto: String): String? {
+        FarmaciasConocidas.detectar(texto)?.let { return it }
+        return texto.lines()
+            .map { it.trim() }
+            .filter { linea ->
+                linea.length in 4..60 &&
+                    !linea.contains("GIRO", ignoreCase = true) &&
+                    listOf("FARMACIA", "BOTICA", "DROGUERIA").any {
+                        linea.contains(it, ignoreCase = true)
+                    }
             }
-        }
+            .firstOrNull()
+    }
 
     private fun aFormatoZxing(formato: Int): BarcodeFormat = when (formato) {
         Barcode.FORMAT_CODE_128 -> BarcodeFormat.CODE_128

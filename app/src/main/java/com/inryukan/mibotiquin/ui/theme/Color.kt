@@ -39,3 +39,7 @@ val DecorativeDark = Color(0xFF27423E)
 
 val OutlineSoft = Color(0xFFDCE7E2)
 val TextMuted = Color(0xFF5F706B)
+
+/** Prescription sheet paper and its ruled lines. */
+val Paper = Color(0xFFFBF8EE)
+val PaperLine = Color(0xFFBFCFC8)

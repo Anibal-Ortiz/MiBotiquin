@@ -112,4 +112,12 @@ class InicioViewModel(
     fun eliminarReceta(id: Long) {
         viewModelScope.launch { repository.eliminarReceta(id) }
     }
+
+    fun asignarFoto(retiroId: Long, ruta: String) {
+        viewModelScope.launch { repository.actualizarRutaImagenBoleta(retiroId, ruta) }
+    }
+
+    fun quitarFoto(retiroId: Long) {
+        viewModelScope.launch { repository.quitarFotoBoleta(retiroId) }
+    }
 }

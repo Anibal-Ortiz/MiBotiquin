@@ -43,6 +43,8 @@ interface BotiquinRepository {
 
     suspend fun medicamento(id: Long): MedicamentoEntity?
     suspend fun retiro(id: Long): RetiroBoletaEntity?
+    suspend fun actualizarRutaImagenBoleta(retiroId: Long, ruta: String)
+    suspend fun quitarFotoBoleta(retiroId: Long)
     suspend fun ultimoRetiro(medicamentoId: Long): RetiroBoletaEntity?
     suspend fun guardarMedicamento(medicamento: MedicamentoEntity): Long
     suspend fun actualizarMedicamento(medicamento: MedicamentoEntity)

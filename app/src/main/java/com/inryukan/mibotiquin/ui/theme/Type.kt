@@ -2,8 +2,14 @@ package com.inryukan.mibotiquin.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.inryukan.mibotiquin.R
+
+/** Bundled handwriting font (Caveat, SIL OFL) used for the prescription sheets. */
+val Manuscrita = FontFamily(Font(R.font.caveat))
 
 val AppTypography = Typography(
     headlineLarge = TextStyle(

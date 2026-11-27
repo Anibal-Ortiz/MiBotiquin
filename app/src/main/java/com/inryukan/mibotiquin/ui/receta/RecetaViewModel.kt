@@ -26,12 +26,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 enum class CampoLinea { NOMBRE, DOSIS, CICLO, CAJAS, COMPRIMIDOS_DIARIOS, FECHA, FARMACIA, CODIGO }
-enum class CampoReceta { FECHA_EMISION, NOTAS }
+enum class CampoReceta { FECHA_EMISION, NOTAS, FARMACIA }
 
 data class LineaUi(
     val clave: Long,
     val medicamentoId: Long? = null,
     val nombre: String = "",
+    /** True only when the user typed the name; OCR-filled names never show autocomplete. */
+    val nombreEscrito: Boolean = false,
     val dosis: String = "",
     val cicloDias: String = "30",
     val cajas: String = "1",
@@ -58,6 +60,7 @@ data class RecetaUiState(
     val lineas: List<LineaUi> = listOf(LineaUi(clave = 1)),
     val fechaEmision: String = Fechas.texto(java.time.LocalDate.now()),
     val notas: String = "",
+    val farmacia: String = "",
     val editandoRecetaId: Long? = null,
     val guardando: Boolean = false,
     val mensaje: String? = null,
@@ -92,7 +95,7 @@ class RecetaViewModel(
                 lineas = s.lineas.map { linea ->
                     if (linea.clave != clave) return@map linea
                     when (campo) {
-                        CampoLinea.NOMBRE -> linea.copy(nombre = valor)
+                        CampoLinea.NOMBRE -> linea.copy(nombre = valor, nombreEscrito = true)
                         CampoLinea.DOSIS -> linea.copy(dosis = valor)
                         CampoLinea.CICLO -> linea.copy(cicloDias = valor)
                         CampoLinea.CAJAS -> linea.copy(cajas = valor)
@@ -115,6 +118,7 @@ class RecetaViewModel(
             when (campo) {
                 CampoReceta.FECHA_EMISION -> s.copy(fechaEmision = valor)
                 CampoReceta.NOTAS -> s.copy(notas = valor)
+                CampoReceta.FARMACIA -> s.copy(farmacia = valor)
             }
         }
     }
@@ -144,6 +148,7 @@ class RecetaViewModel(
                     linea.copy(
                         medicamentoId = medicamentoId,
                         nombre = nombre,
+                        nombreEscrito = false,
                         dosis = presentacion.ifBlank { linea.dosis },
                         cicloDias = PresentacionParser.cicloDesdePresentacion(presentacion)?.toString()
                             ?: linea.cicloDias,
@@ -178,6 +183,7 @@ class RecetaViewModel(
         return linea.copy(
             medicamentoId = detectado.medicamentoId,
             nombre = detectado.nombre,
+            nombreEscrito = false,
             dosis = detectado.presentacion.ifBlank { linea.dosis },
             cicloDias = ciclo,
             principioInfo = detectado.principio.ifBlank { null }
@@ -189,17 +195,31 @@ class RecetaViewModel(
             marcarProcesando(clave, true)
             runCatching { analyzer.analizar(uri, modo) }
                 .onSuccess { resultado ->
+                    if (modo == ModoAnalisis.BOLETA) {
+                        resultado.fechaEmision?.let {
+                            actualizarCabecera(CampoReceta.FECHA_EMISION, it)
+                        }
+                        resultado.farmaciaSugerida?.let {
+                            actualizarCabecera(CampoReceta.FARMACIA, it)
+                        }
+                    }
                     val detectados = resultado.medicamentosDetectados.map {
                         MedicamentoDetectadoUi(it.nombre, it.principioActivo, it.presentacion, null)
                     }.toMutableList()
 
                     resultado.codigos.forEach { codigo ->
                         repository.medicamentoPorCodigo(codigo.valor)?.let { med ->
-                            val nombreNormalizado = NormalizadorTexto.normalizar(med.nombreComercial)
-                            if (detectados.none {
-                                    NormalizadorTexto.normalizar(it.nombre) == nombreNormalizado
-                                }
-                            ) {
+                            val nombreGuardado = NormalizadorTexto.normalizar(med.nombreComercial)
+                            val clavesDetectadas = detectados
+                                .flatMap { listOf(it.nombre, it.principio) }
+                                .map { NormalizadorTexto.normalizar(it) }
+                                .filter { it.length >= 5 }
+                            val esDuplicado = clavesDetectadas.any { clave ->
+                                clave == nombreGuardado ||
+                                    (nombreGuardado.length >= 5 &&
+                                        (clave.contains(nombreGuardado) || nombreGuardado.contains(clave)))
+                            }
+                            if (!esDuplicado) {
                                 detectados += MedicamentoDetectadoUi(
                                     nombre = med.nombreComercial,
                                     principio = "",
@@ -210,7 +230,13 @@ class RecetaViewModel(
                         }
                     }
 
-                    val fecha = resultado.fechas.firstOrNull()?.replace('-', '/')
+                    val fechaGeneral = resultado.fechas.firstOrNull()?.replace('-', '/')
+                    fun fechaDe(indiceMedicamento: Int): String? =
+                        resultado.fechasPorMedicamento.getOrNull(indiceMedicamento)
+                            ?.takeIf { it.isNotBlank() }
+                            ?.replace('-', '/')
+                            ?: fechaGeneral
+                    val fecha = fechaDe(0)
                     val farmacia = resultado.farmaciaSugerida
                     val codigos = resultado.codigos
                     val primera = detectados.firstOrNull()
@@ -237,7 +263,7 @@ class RecetaViewModel(
                                     clave = clavesNuevas[indiceDetectado],
                                     analisis = resultado,
                                     rutaImagen = resultado.rutaImagen,
-                                    fecha = fecha.orEmpty(),
+                                    fecha = fechaDe(indiceDetectado + 1).orEmpty(),
                                     farmacia = farmacia.orEmpty(),
                                     codigoValor = codigo?.valor.orEmpty(),
                                     codigoFormato = codigo?.formato
@@ -256,6 +282,7 @@ class RecetaViewModel(
                     }
                 }
                 .onFailure { error ->
+                    android.util.Log.e("RecetaViewModel", "Error al analizar imagen", error)
                     marcarProcesando(clave, false)
                     _state.update { it.copy(error = error.message ?: "No se pudo analizar la imagen") }
                 }
@@ -297,6 +324,9 @@ class RecetaViewModel(
                 s.copy(
                     fechaEmision = Fechas.texto(receta.fechaEmisionMillis),
                     notas = receta.notas.orEmpty(),
+                    farmacia = lineas.firstNotNullOfOrNull {
+                        it.farmacia.takeIf { nombre -> nombre.isNotBlank() }
+                    }.orEmpty(),
                     editandoRecetaId = recetaId,
                     lineas = lineas
                 )
@@ -354,7 +384,7 @@ class RecetaViewModel(
                         proximoRetiroMillis = proximoMillis,
                         cantidadCajas = cajas,
                         comprimidosDiarios = diarios,
-                        farmaciaNombre = linea.farmacia.trim().ifBlank { null },
+                        farmaciaNombre = s.farmacia.trim().ifBlank { null },
                         codigoBarrasValor = linea.codigoValor.trim().ifBlank { null },
                         codigoBarrasFormato = linea.codigoFormato?.ordinal,
                         rutaImagenBoleta = linea.rutaImagen,

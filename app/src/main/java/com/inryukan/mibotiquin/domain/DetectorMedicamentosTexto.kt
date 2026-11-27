@@ -31,7 +31,9 @@ object DetectorMedicamentosTexto {
             .filter { it.length >= 6 }
             .forEach { linea ->
                 val normalizada = NormalizadorTexto.normalizar(linea)
-                val mejor = mejorCoincidencia(normalizada, entradas) ?: return@forEach
+                val mejor = AliasOCR.detectar(normalizada)
+                    ?: mejorCoincidencia(normalizada, entradas)
+                    ?: return@forEach
                 val clave = NormalizadorTexto.normalizar(mejor.nombre)
                 if (clave.isBlank() || resultados.containsKey(clave)) return@forEach
 
@@ -78,7 +80,7 @@ object DetectorMedicamentosTexto {
                 val principio = NormalizadorTexto.normalizar(entrada.principioActivo)
                 principio.length >= 5 && lineaNormalizada.contains(principio)
             }
-            .maxWith(
+            .maxWithOrNull(
                 compareBy<EntradaDiccionarioTexto> { entrada ->
                     NormalizadorTexto.normalizar(entrada.nombre) ==
                         NormalizadorTexto.normalizar(entrada.principioActivo)

@@ -61,6 +61,32 @@ class DetectorMedicamentosTextoTest {
     }
 
     @Test
+    fun `una linea sin coincidencias no lanza excepcion`() {
+        val texto = "TOTAL BOLETA 21.990 IVA INCLUIDO"
+
+        val detectados = DetectorMedicamentosTexto.detectar(texto, entradas)
+
+        assertTrue(detectados.isEmpty())
+    }
+
+    @Test
+    fun `detecta combinacion y segundo medicamento con OCR ruidoso`() {
+        val texto = """
+            0580802 LOSARTANHIDR0C ( 01,00
+            3400243 BISOPRIL (B) 1.2 01,00
+        """.trimIndent()
+
+        val detectados = DetectorMedicamentosTexto.detectar(texto, entradas)
+
+        assertEquals(
+            setOf("Losartán/Hidroclorotiazida", "Bisopril"),
+            detectados.map { it.nombre }.toSet()
+        )
+        assertEquals("Bisoprolol", detectados.first { it.nombre == "Bisopril" }.principioActivo)
+        assertTrue(detectados.none { it.nombre == "Losartán" })
+    }
+
+    @Test
     fun `detecta marcas comerciales alias`() {
         val texto = """
             3310201 XANAX (B) 0,5mg 01,00

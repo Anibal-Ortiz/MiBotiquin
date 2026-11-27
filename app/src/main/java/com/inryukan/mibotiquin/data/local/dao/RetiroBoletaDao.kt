@@ -32,6 +32,12 @@ interface RetiroBoletaDao {
     @Query("DELETE FROM retiros_boleta WHERE recetaId = :recetaId")
     suspend fun deletePorReceta(recetaId: Long)
 
+    @Query("UPDATE retiros_boleta SET rutaImagenBoleta = :ruta WHERE id = :retiroId")
+    suspend fun actualizarRutaImagen(retiroId: Long, ruta: String)
+
+    @Query("UPDATE retiros_boleta SET rutaImagenBoleta = NULL WHERE id = :retiroId")
+    suspend fun quitarRutaImagen(retiroId: Long)
+
     @Query("SELECT * FROM retiros_boleta WHERE id = :id")
     suspend fun getById(id: Long): RetiroBoletaEntity?
 
